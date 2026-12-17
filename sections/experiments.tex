@@ -11,7 +11,9 @@ cost, and would the same tokens be better spent on more thinking (\cref{sec:cost
 \label{sec:setup}
 
 \textbf{Benchmarks.} ChainSWE \citep{jin2026chainswe} is our shared-tree benchmark: 60 chains of five bugs from Python
-projects, each fixed in the code that the previous fix left. SWE-Bench-CL \citep{joshi2025swebenchcl} (220 tasks in 7
+projects, each fixed in the code that the previous fix left. In our runner, the reference tests of a bug join the repository
+once the bug is graded, as a fix and its tests would in a real project. The benchmark's own runner carries over only the
+agent's changes, and we return to this difference in \cref{sec:where}. SWE-Bench-CL \citep{joshi2025swebenchcl} (220 tasks in 7
 streams) and the Lite split of SWE-ContextBench \citep{zhu2026swecontextbench} (117 tasks in 10 streams) start every task
 from a fresh checkout. We keep the tasks whose reference patch passes its tests in our containers. The first task of a
 stream has nothing to recall, so we score the later ones: 240, 213, and 107 tasks.
@@ -27,9 +29,10 @@ the closest note-based method, without its additional training of the agent's mo
 linked notes; and Graphiti, the open-source engine of Zep \citep{rasmussen2025zep}, a temporal knowledge graph. All of them
 use the agent's model for their own calls. Like \method, none is told whether a task was solved.
 
-\textbf{Metrics.} We report the share of later tasks solved under the hidden tests and the total tokens per task. The total
-counts everything the agent reads and writes over all turns, plus everything the memory reads and writes. We pair methods
-by task and seed and give 95\% bootstrap intervals over tasks.
+\textbf{Metrics.} We report the share of later tasks solved under the reference tests and the total tokens per task. The
+total counts everything the agent reads and writes over all turns, plus everything the memory reads and writes. Every run
+has a random seed for the model's sampling, numbered 17 to 21. We pair methods by task and seed and give 95\% bootstrap
+intervals over tasks.
 
 \subsection{Working Evidence Helps Where Notes Do Not}
 \label{sec:main}
@@ -41,13 +44,13 @@ CoReMem changes the result by $+0.7$ points \ci{-1.0}{2.5}, A-MEM by $+0.6$ \ci{
 Graphiti by 6.8 \ci{4.0}{9.7}.
 
 Two checks support this result. We fixed the design on seeds 17 to 19 and then ran two fresh seeds, which repeat the gain
-($+4.8$ \ci{1.7}{8.1}). And on the first bug of a chain, where there is nothing to recall, the agent with \method is level
-with the one without ($+0.7$ \ci{-2.7}{4.3}). The gain does not fade along the chain either. It is 3.3, 6.7, 3.3, and 7.7
-points on the second to the fifth bug.
+($+4.8$ \ci{1.7}{8.1}). And on the first bug of a chain, where there is nothing to recall, \method changes
+nothing that we can measure ($+0.7$ \ci{-2.7}{4.3}). We also see no sign that the gain fades along the chain. It is 3.3, 6.7, 3.3,
+and 7.7 points on the second to the fifth bug (\cref{app:ablations}).
 
 With fresh checkouts, the picture changes. \method gains 5.6 points \ci{2.8}{8.9} on SWE-Bench-CL and 11.2
-\ci{5.9}{16.8} on SWE-ContextBench, but so do good notes: CoReMem gains 4.5 and 9.0 points, and the differences between
-the two are within noise ($+1.1$ \ci{-1.6}{3.9} and $+2.2$ \ci{-2.5}{6.5}). This is our reading of the contrast. When the
+\ci{5.9}{16.8} on SWE-ContextBench, but so do good notes: CoReMem gains 4.5 and 9.0 points, and we cannot tell the two
+apart ($+1.1$ \ci{-1.6}{3.9} and $+2.2$ \ci{-2.5}{6.5}). This is our reading of the contrast. When the
 past is only a source of knowledge, a good summary of it is enough. When the past is still in the code, the agent also has
 to know what it did.
 
@@ -58,16 +61,16 @@ Memory is not free. \method uses 448k tokens per ChainSWE task against 308k with
 57\% more on the other two benchmarks. Little of this is the memory's own work, which takes 2.6k to 6.3k tokens per task.
 The rest is the agent's. It reads the recalled text, about 1.7k tokens, again in each of its 30 or so turns, and it
 thinks longer, 30.4k tokens per ChainSWE task against 12.1k. A task also takes longer, 281 seconds against 150
-(\cref{app:evaluation}). The other graph memories cost more: \method uses 10\% fewer
-tokens than either of them on ChainSWE, and 31\% and 21\% fewer than A-MEM and Graphiti on SWE-Bench-CL.
+(\cref{app:evaluation}). The other graph memories cost more. On the three seeds they share, \method
+uses 438k tokens per ChainSWE task against 485k for A-MEM and 488k for Graphiti, 10\% fewer, and 31\% and 21\% fewer on
+SWE-Bench-CL.
 
 Could the agent spend those tokens on its own thinking instead? We gave the agent without memory the model's highest
 reasoning effort, which is the simplest way to buy accuracy with tokens, and compared it with an earlier version of
 \method at medium effort. That version lacks the agent's own evidence, and it was told which tasks had been solved
-(\cref{app:ablations}). On SWE-Bench-CL the two are
-level, at 80.4\% with memory and 79.5\% with more thinking, but memory needs 194k tokens per task and thinking 362k
-(\fewertok{46}). On SWE-ContextBench, memory also solves more, 54.2\% against 49.3\% ($+4.9$ \ci{0.9}{8.8}), with 319k
-tokens against 532k (\fewertok{40}). Remembering is the cheaper way to the same accuracy.
+(\cref{app:ablations}). On SWE-Bench-CL we cannot tell the two apart in accuracy, at 80.4\% with memory and 79.5\% with
+more thinking ($+0.8$ \ci{-1.7}{3.5}), but memory needs 194k tokens per task and thinking 362k (\fewertok{46}). On SWE-ContextBench, memory also solves more, 54.2\% against 49.3\% ($+4.9$ \ci{0.9}{8.8}), with 319k
+tokens against 532k (\fewertok{40}). In these runs, remembering is the cheaper way to the same accuracy.
 \todo{Replace this comparison with the highest-effort row of \cref{tab:main} once those runs are in.}
 
 \subsection{What Matters: The Evidence and Its Place, Not the Edges}
@@ -81,39 +84,41 @@ tokens against 532k (\fewertok{40}). Remembering is the cheaper way to the same 
 results on the steps, \method loses 4.3 points \ci{2.4}{6.4} on ChainSWE, which is most of its gain. With fresh checkouts
 the loss is small and within noise. This is what our reading of \cref{tab:main} predicts.
 
-\textbf{Reasoning belongs in the thinking.} Moving the same recalled steps from the thinking into the prompt costs 5.6,
-4.5, and 11.6 points. It also saves 23 to 27\% of the tokens, because the agent then thinks less. The place of a memory
-matters as much as its content.
+\textbf{Reasoning belongs in the thinking.} In the earlier version of the method, moving the same recalled steps from the
+thinking into the prompt cost 5.6, 4.5, and 11.6 points over two seeds. It also saved 23 to 27\% of the tokens, because the
+agent then thinks less. Where recalled reasoning is placed matters, at least for this model.
 
 \textbf{The edges add nothing we can measure.} Without edges, the store is a plain embedding index over the same nodes, and
-it does just as well. Richer kinds of edges did not help consistently, and neither did an oracle that retrieves the steps
-on the files of the true fix (\cref{app:ablations}). The graph is useful as a representation that people can read and follow from a patch back
-to the reasoning behind it. We do not claim that it retrieves better than an index.
+we measure no difference. The intervals leave room for the edges being worth up to four points or costing up to three.
+Richer kinds of edges did not help consistently, and neither did an oracle that retrieves the steps on the files of the
+true fix (\cref{app:ablations}). The graph is useful as a representation that people can read and follow from a patch
+back to the reasoning behind it. We do not claim that it retrieves better than an index.
 
 \textbf{Part of the benefit of the thinking channel is not about content.} As a control, we replaced the recalled steps by
 steps of the same form and length from an unrelated stream, on one seed. The relevant steps were ahead by only 1.2 points
 on ChainSWE and 1.4 on SWE-Bench-CL, both within noise, and by 9.3 on SWE-ContextBench, where the same method differs by
-7.4 points between two seeds. The unrelated steps alone beat no memory by 4.2, 5.6, and 13.0 points. Opening the thinking with concrete work seems to make the model work more thoroughly,
-whatever that work is about (\cref{app:ablations}). We therefore rest our claim on the agent's own evidence, which the first column of
-\cref{tab:ablation} isolates, and not on the content of the recalled reasoning.
+7.4 points between two seeds. The unrelated steps alone beat no memory by 4.2, 5.6, and 13.0 points. Opening the thinking
+with concrete work seems to make the model work more thoroughly, whatever that work is about (\cref{app:ablations}). We
+therefore rest our claim on the agent's own evidence, which the first column of \cref{tab:ablation} isolates, and not on
+the content of the recalled reasoning.
 
 \textbf{The gain is not a matter of turns.} With 50 turns instead of 100, \method still gains 4.2 points \ci{1.4}{6.8} on
-ChainSWE. Doubling the turns gives the agent without memory only 0.7 \ci{-1.1}{2.5}.
+ChainSWE over no memory with 50 turns. Doubling the turns gives the agent without memory only 0.7 \ci{-1.1}{2.5}.
 
-\subsection{The Gain Comes from Unfinished Work}
+\subsection{The Gain Sits Where Earlier Work Is Tested Again}
 \label{sec:where}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/gain_split.pdf}
-\caption{\textbf{The gain sits where earlier work is tested again.} Change in ChainSWE bugs solved against no memory
+\caption{\textbf{Where the gain sits.} Change in ChainSWE bugs solved against no memory
 (points, 95\% intervals from resampling whole chains), for later bugs that are graded again on an earlier bug's tests and
 for the others.}
 \label{fig:split}
 \end{figure}
 
-On ChainSWE, 112 of the 240 later bugs are graded again on tests that came with an earlier bug of the chain. If the
-earlier fix was incomplete, its mistake counts again. \Cref{fig:split} splits the gain accordingly. On these 112 bugs,
+On ChainSWE, 112 of the 240 later bugs are graded again on reference tests of an earlier bug of the chain. If the earlier
+fix was incomplete, its mistake counts a second time. \Cref{fig:split} splits the gain accordingly. On these 112 bugs,
 \method nearly doubles the share solved, from 10.9\% to 20.0\% ($+9.1$ \ci{5.0}{13.7}). On the other 128, it gains 1.9
 points \ci{-0.6}{4.4}. There, it is still ahead of A-MEM by 4.9 points \ci{1.7}{8.5} and of Graphiti by 4.7
 \ci{1.0}{8.7}, because those two fall below no memory.
@@ -133,9 +138,10 @@ five runs against none without memory, although the recalled steps have nothing 
 we read in full, the agent simply thought much longer, 22k to 41k tokens against 2k to 8k, and so found a case that the
 shorter runs overlooked. This agrees with the control above.
 
-\textbf{A property of our runner.} After a bug is graded, its reference tests stay in the tree, for every method alike, so
-the agent can run them later and see an earlier mistake fail. The benchmark's own runner carries over only the agent's
-changes. The memory is never told which tests these are or how they were graded, but some of the gain may depend on the
-tests being there. The lead over A-MEM and Graphiti also holds on the 128 bugs that are not graded on such tests.
-\todo{Rerun the main arms with only the
-agent's changes carried over.}
+\textbf{What this does and does not show.} The split is by how a bug is graded, not by whether an earlier fix was in fact
+incomplete. It suggests that the gain comes from unfinished work and does not prove it. It also meets a property of our
+runner. Because the reference tests of graded bugs stay in the tree, for every method alike, the agent can run them later
+and see an earlier mistake fail, and \method then stores what the agent saw. The memory is never told which tests these are
+or how they were graded, but part of the gain may depend on their being there. With the benchmark's own runner, which
+carries over only the agent's changes, the gain could be smaller. The lead over A-MEM and Graphiti also holds on the 128
+bugs that are not graded on such tests. \todo{Rerun the main arms with only the agent's changes carried over.}

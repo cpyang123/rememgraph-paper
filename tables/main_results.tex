@@ -2,7 +2,8 @@
 \caption{\textbf{Working evidence helps where earlier work is still in the code.} Share of later tasks solved and total
 tokens per task. Small figures give the change against no memory: in points for solved tasks ($^{*}$: 95\% interval
 excludes zero), in percent for tokens. In a shared tree, each task starts from the code the previous one left;
-with fresh checkouts, it starts from the project's own history. Bold: best in column.}
+with fresh checkouts, it starts from the project's own history. All rows use medium reasoning effort except the second.
+Bold: best in column.}
 \label{tab:main}
 \centering
 \small
@@ -28,8 +29,8 @@ Graphiti$^{\dagger}$  & 22.6 & \diff{-1.2}   & 488k & \moretok{62} & 75.9 & \dif
 \end{tabular}
 
 \vskip 3pt
-{\footnotesize Agent: Qwen3.8-Flash-Next. Five seeds on ChainSWE, three elsewhere. $^{\dagger}$Three seeds, compared with
-no memory on the same three. Every change is paired by task and seed, so it can differ from the difference of the rounded
-figures.\par}
+{\footnotesize Agent: Qwen3.8-Flash-Next. Five seeds on ChainSWE, three elsewhere. Every change is paired by task and seed,
+so it can differ by 0.1 from the difference of the rounded figures. $^{\dagger}$Three seeds, with changes against no memory
+on the same three (23.9\%, 301k), where \method reaches 29.4\% and 438k.\par}
 % Second agent model: add a \midrule, a \multicolumn{13}{@{}l}{\emph{<model>}} line and the same rows.
 \end{table*}

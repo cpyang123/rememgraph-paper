@@ -26,9 +26,9 @@ Streams come in two kinds. In a \emph{shared tree}, task $\task_{t+1}$ starts fr
 $\task_t$, including its mistakes. This is how a maintainer works. With \emph{fresh checkouts}, every task starts from the
 project's own history, and nothing that the agent did earlier is in the code.
 
-We hold the memory to one rule. Hidden tests decide whether a patch is correct, and their verdict is never an input to
-$\mathrm{write}$ or $\mathrm{read}$. A deployed agent has no such oracle, and a memory that is told the verdict learns
-something about its work that the agent could not have known.
+We hold the memory to one rule. Tests that the agent does not see decide whether a patch is correct. We call them the
+task's \emph{reference tests}. Their verdict is never an input to $\mathrm{write}$ or $\mathrm{read}$. A deployed agent has
+no such oracle, and a memory that is told the verdict learns something about its work that the agent could not have known.
 
 \subsection{What Is Stored: The Evidence Graph}
 \label{sec:graph}
@@ -47,7 +47,8 @@ shared tree it is, with fresh checkouts it is not.
 \textbf{Environment.} One per repository, updated after every task: the last command that ran the tests, and what is not
 available, such as a network connection.
 
-\textbf{Task.} The task statement. It serves as an entry point for retrieval and is not shown to the agent.
+\textbf{Task.} The task statement. It serves as an entry point for retrieval. The agent sees it only as the heading of a
+work state.
 
 Four kinds of edges connect the nodes. A step \emph{builds on} the step before it and on the latest earlier step that
 touched one of the same files. The last step \emph{leaves} a work state, the work state \emph{works on} its task, and each
@@ -69,16 +70,17 @@ similar.
 \label{sec:reading}
 
 Every node has an embedding $\mathbf{x}_v$. For a new task with embedding $\mathbf{q}$, we take the most similar steps,
-work states, and tasks as the seed set $S$. Each kind is searched separately, so that many similar steps cannot crowd out the
-one work state that matters. From the seeds, activation spreads over the edges, in either direction, for $H$ hops:
+work states, and tasks as the entry points $S$. Each kind is searched separately, so that many similar steps cannot crowd out
+the one work state that matters. From the entry points, activation spreads over the edges, in either direction, for $H$
+hops:
 \begin{align}
-a^{(0)}_v &= \mathbb{1}[v \in S]\, \max\bigl(0, \cos(\mathbf{q}, \mathbf{x}_v)\bigr), \\
+a^{(0)}_v &= \mathbf{1}[v \in S]\, \max\bigl(0, \cos(\mathbf{q}, \mathbf{x}_v)\bigr), \\
 m^{(h)}_{u \to v} &= \frac{\gamma\, w_{uv}}{\sqrt{d_u}} \bigl( a^{(h-1)}_u - m^{(h-1)}_{v \to u} \bigr), \\
 a^{(h)}_v &= \sum\nolimits_{u} m^{(h)}_{u \to v}, \\
 s_v &= \pi_v \sum\nolimits_{h=0}^{H} a^{(h)}_v . \label{eq:score}
 \end{align}
-Here $m^{(0)} = 0$, $w_{uv}$ is the weight of the edge's type, $d_u$ is the number of edges of $u$, and $\gamma$ is the share
-that one hop keeps.
+Here $\mathbf{1}[v \in S]$ is 1 for entry points and 0 otherwise, $m^{(0)} = 0$, $w_{uv}$ is the weight of the edge's type,
+$d_u$ is the number of edges of $u$, and $\gamma$ is the share that one hop keeps.
 Dividing by $\sqrt{d_u}$ stops hubs from flooding their neighbours, and subtracting $m^{(h-1)}_{v \to u}$ stops activation
 from bouncing straight back. The prior $\pi_v$ raises nodes whose outcome is \emph{passed} and lowers failed ones and dead
 ends. \Cref{tab:settings} lists all values.
@@ -106,9 +108,9 @@ the heading ``Notes from your earlier work on this repository''. This is referen
 and compare it with what its commands show.
 
 \textbf{Reasoning goes into the thinking.} Recalled steps are what the model would otherwise have to think through again, so
-we place them where it thinks. We open the model's first thinking phase with ``Let me recall what I found in earlier tasks
-on this repository'', add the steps, grouped by the task they come from, and close with a sentence that turns to the
-current issue. The model continues from that point.
+we place them where it thinks. Technically, we begin the model's first reply for it. The reply starts inside the thinking
+phase with ``Let me recall what I found in earlier tasks on this repository'', followed by the steps, grouped by the task
+they come from, and by a sentence that turns to the current issue. The model continues from that point.
 
 The agent gets no instructions on how to use either part. Every token that the memory reads, writes, or adds to the
 context is charged to it in our experiments.

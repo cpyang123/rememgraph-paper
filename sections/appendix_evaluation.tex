@@ -25,16 +25,16 @@ holds none, we sample again within the same turn, and the tokens count. This app
 
 \paragraph{Statistics.} For each task we average over seeds, take the difference between two methods, and resample the
 tasks 2,000 times to obtain a 95\% interval. The bugs of one chain are not independent, so we also resampled whole chains
-on ChainSWE. The intervals hardly change: \ci{3.0}{7.8} against no memory, \ci{1.8}{7.3} against CoReMem, \ci{2.2}{7.9}
-against A-MEM, and \ci{3.2}{10.7} against Graphiti. \Cref{fig:split} uses whole chains throughout.
+on ChainSWE. The intervals widen a little and still exclude zero: \ci{3.0}{7.8} against no memory, \ci{1.8}{7.3} against
+CoReMem, \ci{2.2}{7.9} against A-MEM, and \ci{3.2}{10.7} against Graphiti. \Cref{fig:split} uses whole chains throughout.
 
 \paragraph{Tokens.} We count the full prompt in every turn. A provider that caches prompts would charge less for the part
 that repeats. The tokens of the embedding model are not counted.
 
 \paragraph{Baselines.} All memories run on the agent's model with thinking off for their own calls, and on the same
-embedding model. \emph{CoReMem}: the agent ends each task with an anchor note of at most 10 lines, written with the
-authors' instruction, and reads its most recent notes, up to 30,000 characters, in the next task. We do not reproduce the
-training of the agent's model that the paper adds. \emph{A-MEM}: one note per step and one per task, created, linked, and
+embedding model. \emph{CoReMem}: the agent ends each task with a note of at most 10 lines on the files, checks, and
+facts worth returning to, written with the authors' instruction, and reads its most recent notes, up to 30,000
+characters, in the next task. We do not reproduce the training of the agent's model that the paper adds. \emph{A-MEM}: one note per step and one per task, created, linked, and
 updated with the authors' prompts. The agent reads the 10 notes closest to the task and the notes linked to them, up to
 30,000 characters. \emph{Graphiti} (version 0.32.1): the transcript enters the library in episodes of a few steps, and the
 agent reads the 10 facts and 10 entity summaries that its hybrid search returns.

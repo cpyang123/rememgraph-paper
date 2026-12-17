@@ -26,8 +26,9 @@ reasoning effort in \cref{sec:cost} also uses this version, so its memory was to
 \todo{Repeat the last two columns of \cref{tab:ablation} on the full method.}
 
 \paragraph{Steps in the prompt.} The same steps are added to the prompt, and the thinking starts empty: $-5.6$ points
-\ci{-9.0}{-2.3} on ChainSWE, $-4.5$ \ci{-7.7}{-1.4} on SWE-Bench-CL, and $-11.6$ \ci{-18.1}{-5.6} on SWE-ContextBench. These
-are two-seed runs from before we closed the network (\cref{app:evaluation}).
+\ci{-9.0}{-2.3} on ChainSWE, $-4.5$ \ci{-7.7}{-1.4} on SWE-Bench-CL, and $-11.6$ \ci{-18.1}{-5.6} on SWE-ContextBench, with
+24, 27, and 23\% fewer tokens. These are two-seed runs. They predate the first and the third correction of
+\cref{app:evaluation}: the network was open, and ChainSWE had the faulty handover, on both sides of the comparison.
 
 \paragraph{No edges.} No edge is followed or shown, and nodes are ranked by their similarity to the task alone: $-1.2$ points
 \ci{-3.9}{1.4} on ChainSWE, $-0.5$ \ci{-2.8}{2.0} on SWE-Bench-CL, and $+0.3$ \ci{-2.5}{3.1} on SWE-ContextBench, over three
@@ -36,7 +37,8 @@ seeds.
 \paragraph{Unrelated steps in the thinking.} The recalled steps are replaced by steps of another stream, in the same form and
 of the same length. Relevant steps were ahead by 1.2 points \ci{-2.9}{5.4} on ChainSWE, 1.4 \ci{-3.8}{6.6} on SWE-Bench-CL,
 and 9.3 \ci{0.9}{17.6} on SWE-ContextBench. Against no memory, the unrelated steps gained 4.2 \ci{0.0}{8.3}, 5.6
-\ci{0.5}{10.8}, and 13.0 points \ci{4.6}{21.3}. This is one seed, also from before we closed the network.
+\ci{0.5}{10.8}, and 13.0 points \ci{4.6}{21.3}. On SWE-ContextBench, the same method differs by 7.4 points \ci{-0.9}{15.7}
+between two seeds. This control is one seed, under the same early conditions as the previous paragraph.
 
 \paragraph{Richer edges, better retrieval, and more frequent recall.} We tried four extensions over three seeds each. None
 helped on all benchmarks, and we left them out. Below, the three numbers are for ChainSWE, SWE-Bench-CL, and
@@ -47,11 +49,21 @@ show whole paths: $+0.7$, $-2.7$, and $+2.2$ points, none of them measurable.
 \item \emph{An oracle.} Steps and patches that touch the files of the true fix are retrieved first: $-1.0$, $-0.6$, and
 $+2.8$ points, all within noise. This suggests that finding the right file is rarely what the agent lacks.
 \item \emph{Contribution edges.} Edges mark the steps that a task's final patch rests on, and unsolved tasks leave a record of
-the attempt: $+0.0$, $+0.2$, and $+6.2$ points. With two more seeds, the last number is $+5.4$ \ci{2.1}{8.6}. The record of the
-attempt is a forerunner of the work state.
+the attempt: $+0.0$, $+0.2$, and $+6.2$ points. On two fresh seeds, the last number is $+4.2$ \ci{-0.5}{9.3}, and over all
+five $+5.4$ \ci{2.1}{8.6}. We did not keep the edges, which gave nothing on two benchmarks. The record of the attempt is a
+forerunner of the work state.
 \item \emph{Recall during the task.} The memory is asked again when the agent opens a file: $-1.1$, $-0.8$, and $+6.2$ points.
 On two fresh seeds, the last number is $+0.5$ \ci{-4.7}{5.6}.
 \end{itemize}
+
+\paragraph{Turn limit and position in the chain.} With 50 turns on ChainSWE, over seeds 17 to 19, the agent solves 23.2\%
+of the later bugs without memory and 27.4\% with \method ($+4.2$ \ci{1.4}{6.8}). With 100 turns, the agent without memory
+solves 23.9\% on the same seeds ($+0.7$ \ci{-1.1}{2.5}). By position in the chain, over five seeds, \method changes the
+share solved by $+0.7$ points \ci{-2.7}{4.3} on the first bug, where it has nothing to recall, and by $+3.3$ \ci{-0.3}{7.3},
+$+6.7$ \ci{1.0}{12.3}, $+3.3$ \ci{-1.3}{8.3}, and $+7.7$ \ci{2.7}{13.0} on the second to the fifth.
+
+\paragraph{More thinking.} The comparison in \cref{sec:cost} covers five seeds in containers without network access. The
+agent without memory runs at the model's highest reasoning effort, and the earlier version of \method at medium effort.
 
 \paragraph{A second agent model.} With Qwen3.8-27B as the agent, over two seeds, the version without own evidence gained 6.1
 points \ci{1.4}{10.7} on SWE-ContextBench and 2.1 \ci{-1.4}{5.6} on SWE-Bench-CL over no memory.

@@ -40,18 +40,21 @@ We introduce \method, a memory of working evidence for coding agents (\cref{fig:
 not, it adds to a graph: the steps of the agent's reasoning with the commands they led to, a \emph{work state} that
 records how the task ended, what changed, and which tests passed, and an \emph{environment} node with what the agent
 learned about running the project. Before the next task, it recalls through two channels. The state of earlier work goes
-into the prompt, and the most relevant reasoning steps open the model's thinking, in its own voice. Nothing in the memory
-comes from a grader. It holds only what the agent itself could see.
+into the prompt, and the most relevant reasoning steps open the model's thinking, in its own voice. The memory is never told
+how a task was graded. It holds only what the agent's own commands showed.
 
 We make four contributions:
 \begin{itemize}
 \item \textbf{Working evidence as memory.} We represent an agent's own reasoning, test results, and code state in a graph
 that is written after every task, without a verdict on whether the task was solved (\cref{sec:method}).
-\item \textbf{Two-channel recall.} We return state through the prompt and reasoning through the thinking. Moving the same
-reasoning steps into the prompt costs 4.5 to 11.6 points across three benchmarks (\cref{sec:ablation}).
+\item \textbf{Two-channel recall.} We return state through the prompt and reasoning through the thinking. In an earlier
+version of the method, moving the same reasoning steps into the prompt cost 4.5 to 11.6 points across three benchmarks,
+although part of this effect does not depend on what the steps say (\cref{sec:ablation}).
 \item \textbf{A controlled comparison.} With one agent, containers without network access, and up to five seeds, \method
-solves 29.2\% of later ChainSWE bugs against 24.0\% without memory, while note-based and graph-based memories show no
-measurable gain. Where every task starts from a clean checkout, it is level with the best of them (\cref{sec:main}).
-\item \textbf{Where the gain comes from.} The gain concentrates on bugs that depend on earlier, unfinished fixes
-(\cref{sec:where}). The edges of the graph, in contrast, add nothing that we can measure (\cref{sec:ablation}).
+solves 29.2\% of later ChainSWE bugs against 24.0\% without memory, in a setup that keeps the tests of earlier bugs in the
+repository. Note-based and graph-based memories show no measurable gain there. Where every task starts from a clean
+checkout, \method and the best of them cannot be told apart (\cref{sec:main}).
+\item \textbf{Where the gain sits.} The gain concentrates on bugs that are graded again on the tests of earlier bugs, where
+unfinished work counts a second time (\cref{sec:where}). The edges of the graph, in contrast, add nothing that we can
+measure (\cref{sec:ablation}).
 \end{itemize}

@@ -2,13 +2,17 @@
 \label{sec:limits}
 
 \textbf{The advantage over notes is shown for one kind of stream.} \method is ahead of every other memory where earlier
-work stays in the code. With fresh checkouts it is level with CoReMem, which is simpler.
+work stays in the code. With fresh checkouts we cannot distinguish it from CoReMem, which is simpler.
 
 \textbf{The ChainSWE result depends on what stays in the tree.} Our runner keeps the reference tests of graded bugs, as
 described in \cref{sec:where}. The size of the gain without them is open. We have also not yet evaluated on chains that
 played no part in the design of the method.
 
 \textbf{The edges have not earned their cost.} We can show the value of what the nodes hold, not of how they are linked.
+
+\textbf{The channel result is older and partly unspecific.} The comparison of prompt and thinking comes from an earlier
+version of the method, and part of the effect of the thinking channel does not depend on what is recalled
+(\cref{sec:ablation}).
 
 \textbf{Memory costs tokens.} \method uses 46 to 68\% more of them than the same agent without memory. Cached prompts would
 lower the price of reading the recalled text again, which our token count does not reflect.
@@ -19,5 +23,5 @@ requires control over how the model's reply begins, which most hosted models do 
 
 \textbf{These benchmarks are noisy.} One of our variants gained 6.2 points over three seeds on SWE-ContextBench, with an
 interval that excluded zero, and then 0.5 points on two fresh seeds. Intervals over tasks do not cover this. We therefore
-repeated the main ChainSWE result on fresh seeds, and we ask readers to take the results with three seeds, ours included,
-with more care.
+repeated the main ChainSWE result on fresh seeds. The results on the other two benchmarks rest on three seeds, the same
+ones we developed on, and deserve more care.
