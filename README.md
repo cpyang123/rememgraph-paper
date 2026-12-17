@@ -55,6 +55,8 @@ Text to complete:
 ## Before submission
 
 - [ ] Compile with the official style, clear every error and warning, and check the eight-page limit.
+- [ ] Abstract: one paragraph. It has eight sentences and about 240 words; check the length that the
+      author instructions ask for.
 - [ ] Figures: all text is 10 pt at printed size and no Type 3 fonts are embedded. Check again after any
       change to a figure.
 - [ ] Read the reviews a critical reader would write and answer them in the text.
