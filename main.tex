@@ -1,0 +1,66 @@
+%%%%%%%% ReMemGraph, ICML 2027 submission %%%%%%%%
+% Compile with pdfLaTeX. Put icml2027.sty, icml2027.bst, fancyhdr.sty, algorithm.sty and algorithmic.sty
+% from the official ICML 2027 style zip next to this file. Until then a plain stand-in layout is used
+% (preamble/standin.tex), so page count and fonts are only right with the official files.
+\documentclass{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\IfFileExists{icml2027.sty}{%
+  \usepackage{icml2027}              % submission: anonymous
+  % \usepackage[accepted]{icml2027}  % camera-ready
+}{\input{preamble/standin}}
+
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[capitalize,noabbrev]{cleveref}
+\input{preamble/macros}
+
+\icmltitlerunning{Remember the Work, Not Just the Lesson}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Remember the Work, Not Just the Lesson:\\
+           Memory of Working Evidence for Coding Agents}
+% Other titles considered:
+%   Whose Failure Is It? Memory of Working Evidence for Coding Agents
+%   ReMemGraph: Coding Agents That Remember Their Own Work
+
+\icmlsetsymbol{equal}{*}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon@example.com}
+\icmlkeywords{coding agents, agent memory, continual learning, software engineering}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/limitations}
+\input{sections/conclusion}
+\input{sections/statements}
+
+\bibliography{references}
+\IfFileExists{icml2027.bst}{\bibliographystyle{icml2027}}{\bibliographystyle{plainnat}}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/appendix_evaluation}
+\input{sections/appendix_method}
+\input{sections/appendix_results}
+
+\end{document}

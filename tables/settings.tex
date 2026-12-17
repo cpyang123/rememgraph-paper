@@ -1,0 +1,25 @@
+\begin{table}[h]
+\caption{Settings of \method and of the agent, the same on every benchmark unless stated.}
+\label{tab:settings}
+\centering
+\small
+\begin{tabular}{@{}ll@{\hspace{28pt}}ll@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Memory}} & \multicolumn{2}{l}{\textbf{Agent}} \\
+\midrule
+Seeds: steps, work states, tasks      & 8, 2, 2            & Reasoning effort                        & medium \\
+Hops $H$, kept per hop $\gamma$       & 2, 0.5             & Temperature, top-$p$, top-$k$           & 1.0, 0.95, 20 \\
+Edge weights: leaves, works on        & 1.0, 1.0           & Output limit                            & none \\
+Edge weights: builds on, next         & 0.6, 0.3           & Turns                                   & 100 (ChainSWE), 50 \\
+Prior $\pi$: passed, failed, dead end & 1.2, 0.7, 0.5      & Time limit per command                  & 180 s \\
+Candidates per kind                   & 24                 & Output shown per command                & 6,000 characters \\
+Lowest score shown                    & 0.1 of the best    & Context before old outputs are dropped  & 300,000 characters \\
+Budget: prompt, thinking              & 2,400, 400 tokens  & \textbf{Memory-side model}              & the agent's model \\
+Work states shown                     & at most 4          & Thinking                                & off \\
+Reasoning stored per step             & 2,000 characters   & Temperature, top-$p$                    & 0.7, 0.8 \\
+Summary of a recalled step            & 40 words           & Output limit                            & 4,096 tokens \\
+Own patch kept per work state         & 1,200 characters   & \textbf{Embedding model}                & Qwen3-Embedding-0.6B \\
+Merge steps: outright, ask the model  & 0.92, 0.75 cosine  & Dimensions                              & 1,024 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,8 @@
+{
+ "unit": "percentage points over no memory on ChainSWE, paired by bug and seed; 95% intervals from resampling whole chains",
+ "seeds": {"ReMemGraph": 5, "CoReMem": 5, "A-MEM": 3, "Graphiti": 3},
+ "linked": {"n": 112,
+  "ReMemGraph": [9.1, 5.0, 13.7], "CoReMem": [2.7, 0.2, 5.7], "A-MEM": [4.8, 1.9, 8.1], "Graphiti": [0.6, -1.7, 3.1]},
+ "other": {"n": 128,
+  "ReMemGraph": [1.9, -0.6, 4.4], "CoReMem": [-0.9, -3.5, 1.5], "A-MEM": [-3.1, -6.2, 0.0], "Graphiti": [-2.9, -6.3, 0.5]}
+}

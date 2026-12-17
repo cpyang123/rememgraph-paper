@@ -1,0 +1,15 @@
+\begin{abstract}
+Coding agents increasingly work through streams of related tasks in one repository, and memory systems let them carry
+what one task taught them into the next. These memories, however, keep distilled lessons and discard the agent's own
+working evidence: the steps it reasoned through, the tests it ran, and the state in which it left the code. Without that
+evidence, an agent that meets a failing test cannot tell its own unfinished work from a problem that was there before it.
+We introduce \method, a memory that stores working evidence in a graph after every task and returns it through two
+channels: the state of earlier work goes into the prompt, and past reasoning steps go into the model's thinking. Writing
+it needs no feedback from a grader. On ChainSWE, where each bug is fixed in the code left by the previous fix, \method
+raises the share of later bugs solved from 24.0\% to 29.2\% over five seeds (+5.2 points, 95\% interval 2.8 to 7.8). A
+strong note-based memory and two published graph memories show no measurable gain in the same harness. \method uses 46\%
+more tokens than the agent without memory and 10\% fewer than the other graph memories. On two benchmarks where every
+task starts from a clean checkout, it gains 5.6 and 11.2 points over no memory, level with the note-based memory. The
+gain on ChainSWE concentrates on bugs that are entangled with earlier, unfinished fixes, which points to a simple rule
+for agent memory: remember the work, not just the lesson.
+\end{abstract}

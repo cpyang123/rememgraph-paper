@@ -1,0 +1,17 @@
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+main.pdf
+# figure previews and editor files
+figures/src/*.png
+__pycache__/
+.DS_Store
+# fonts for rebuilding the figures: not redistributed here (see README)
+figures/src/fonts/

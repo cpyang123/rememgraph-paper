@@ -1,0 +1,58 @@
+\section{Additional Results}
+\label{app:results}
+
+\paragraph{Results by seed.} \Cref{tab:seeds} gives the solve rates of \cref{tab:main} for each seed. \method is ahead of the
+agent without memory on every seed of every benchmark.
+
+\input{tables/per_seed}
+
+\paragraph{Where the tokens go.} A later ChainSWE task without memory takes 292k prompt tokens, summed over 27.6 turns, and
+15.4k generated tokens, of which 12.1k are thinking. With \method, these numbers are 408k over 30.1 turns, 35.5k, and 30.4k,
+plus 4.5k for the memory's own calls. On SWE-Bench-CL, the prompt grows from 129k to 203k tokens and the generated
+text from 9.1k to 25.3k. On SWE-ContextBench, they grow from 221k to 316k and from 17.2k to 51.9k.
+
+\subsection{Ablations}
+\label{app:ablations}
+
+\paragraph{The version without own evidence.} The first column of \cref{tab:ablation} removes the work states, the environment
+node, and the test results on step nodes. Step and task nodes, edges, retrieval, and both channels stay. In place of the work
+state, this version keeps the patch and the test command of tasks whose last check passed. It ran under the same conditions
+and seeds as \cref{tab:main}. The differences are $-4.3$ points \ci{-6.4}{-2.4} on ChainSWE, $-1.7$ \ci{-4.2}{0.8} on
+SWE-Bench-CL, and $-1.2$ \ci{-6.5}{4.7} on SWE-ContextBench.
+
+We ran the remaining ablations on this version, before the work state existed. At that time it took the outcome of a task
+from the grader and not from the agent's own check, on both sides of every comparison below. The comparison with the highest
+reasoning effort in \cref{sec:cost} also uses this version, so its memory was told which tasks had been solved.
+\todo{Repeat the last two columns of \cref{tab:ablation} on the full method.}
+
+\paragraph{Steps in the prompt.} The same steps are added to the prompt, and the thinking starts empty: $-5.6$ points
+\ci{-9.0}{-2.3} on ChainSWE, $-4.5$ \ci{-7.7}{-1.4} on SWE-Bench-CL, and $-11.6$ \ci{-18.1}{-5.6} on SWE-ContextBench. These
+are two-seed runs from before we closed the network (\cref{app:evaluation}).
+
+\paragraph{No edges.} No edge is followed or shown, and nodes are ranked by their similarity to the task alone: $-1.2$ points
+\ci{-3.9}{1.4} on ChainSWE, $-0.5$ \ci{-2.8}{2.0} on SWE-Bench-CL, and $+0.3$ \ci{-2.5}{3.1} on SWE-ContextBench, over three
+seeds.
+
+\paragraph{Unrelated steps in the thinking.} The recalled steps are replaced by steps of another stream, in the same form and
+of the same length. Relevant steps were ahead by 1.2 points \ci{-2.9}{5.4} on ChainSWE, 1.4 \ci{-3.8}{6.6} on SWE-Bench-CL,
+and 9.3 \ci{0.9}{17.6} on SWE-ContextBench. Against no memory, the unrelated steps gained 4.2 \ci{0.0}{8.3}, 5.6
+\ci{0.5}{10.8}, and 13.0 points \ci{4.6}{21.3}. This is one seed, also from before we closed the network.
+
+\paragraph{Richer edges, better retrieval, and more frequent recall.} We tried four extensions over three seeds each. None
+helped on all benchmarks, and we left them out. Below, the three numbers are for ChainSWE, SWE-Bench-CL, and
+SWE-ContextBench; the ChainSWE runs predate the last correction in \cref{app:evaluation}, on both sides.
+\begin{itemize}
+\item \emph{Typed edges and paths.} Edges say whether a step uses, fixes, or verifies another, and recall follows them to
+show whole paths: $+0.7$, $-2.7$, and $+2.2$ points, none of them measurable.
+\item \emph{An oracle.} Steps and patches that touch the files of the true fix are retrieved first: $-1.0$, $-0.6$, and
+$+2.8$ points, all within noise. This suggests that finding the right file is rarely what the agent lacks.
+\item \emph{Contribution edges.} Edges mark the steps that a task's final patch rests on, and unsolved tasks leave a record of
+the attempt: $+0.0$, $+0.2$, and $+6.2$ points. With two more seeds, the last number is $+5.4$ \ci{2.1}{8.6}. The record of the
+attempt is a forerunner of the work state.
+\item \emph{Recall during the task.} The memory is asked again when the agent opens a file: $-1.1$, $-0.8$, and $+6.2$ points.
+On two fresh seeds, the last number is $+0.5$ \ci{-4.7}{5.6}.
+\end{itemize}
+
+\paragraph{A second agent model.} With Qwen3.8-27B as the agent, over two seeds, the version without own evidence gained 6.1
+points \ci{1.4}{10.7} on SWE-ContextBench and 2.1 \ci{-1.4}{5.6} on SWE-Bench-CL over no memory.
+\todo{Add the full method on a second agent model.}

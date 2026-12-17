@@ -1,0 +1,23 @@
+\begin{table}[t]
+\caption{\textbf{The evidence and its place matter; the edges do not.} Change in later tasks solved (points) when one
+part of \method is taken away. $^{*}$: 95\% interval excludes zero.}
+\label{tab:ablation}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+                 & No own   & Steps in the          & No \\
+                 & evidence & prompt$^{\ddagger}$   & edges$^{\ddagger}$ \\
+\midrule
+ChainSWE         & $\mathbf{-4.3}^{*}$    & $\mathbf{-5.6}^{*}$  & $-1.2$\phantom{$^{*}$} \\
+SWE-Bench-CL     & $-1.7$\phantom{$^{*}$} & $\mathbf{-4.5}^{*}$  & $-0.5$\phantom{$^{*}$} \\
+SWE-ContextBench & $-1.2$\phantom{$^{*}$} & $\mathbf{-11.6}^{*}$ & $+0.3$\phantom{$^{*}$} \\
+\bottomrule
+\end{tabular}
+
+\vskip 3pt
+\begin{minipage}{\columnwidth}\footnotesize
+$^{\ddagger}$ Measured on the version without own evidence (first column), each against that version under the same
+conditions (\cref{app:ablations}).
+\end{minipage}
+\end{table}

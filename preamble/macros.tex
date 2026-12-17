@@ -1,0 +1,27 @@
+% ---------------------------------------------------------------- names
+\newcommand{\method}{\textsc{ReMemGraph}}
+
+% ---------------------------------------------------------------- draft marks: set \draftfalse to hide the notes
+\newif\ifdraft
+\drafttrue
+\newcommand{\todo}[1]{\ifdraft{\small\color{todocolor}[\textbf{To do:} #1]}\fi}
+\newcommand{\pending}{{\small\itshape\color{todocolor}pending}}
+
+% ---------------------------------------------------------------- colours (the same as in the figures)
+\definecolor{stepblue}{HTML}{257DE0}
+\definecolor{stateorange}{HTML}{F47230}
+\definecolor{envgreen}{HTML}{00B894}
+\definecolor{moretokens}{HTML}{B4480F}
+\definecolor{fewertokens}{HTML}{007A5E}
+\definecolor{softgray}{HTML}{555555}
+\definecolor{todocolor}{HTML}{C2185B}
+
+% ---------------------------------------------------------------- table cells
+\newcommand{\diff}[1]{{\footnotesize\color{softgray}$#1$}}       % change in points; write ^* when the interval excludes zero
+\newcommand{\moretok}[1]{{\footnotesize\color{moretokens}$+#1\%$}}
+\newcommand{\fewertok}[1]{{\footnotesize\color{fewertokens}$-#1\%$}}
+
+% ---------------------------------------------------------------- notation
+\newcommand{\task}{\tau}
+\newcommand{\mem}{M}
+\newcommand{\ci}[2]{[$#1$, $#2$]}                                % 95% interval

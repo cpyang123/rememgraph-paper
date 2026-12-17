@@ -1,0 +1,114 @@
+\section{Memory of Working Evidence}
+\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/overview.pdf}
+\caption{\textbf{Overview of \method.} After every task, the agent's steps, its work state, and what it learned about the
+environment are added to one graph per repository. Before the next task, the state of earlier work goes into the prompt,
+and the recalled steps open the model's thinking. The grader's verdict never enters the graph.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Setting}
+\label{sec:setting}
+
+An agent works through a stream of tasks $\task_1, \dots, \task_T$ in one repository. Its work on task $\task_t$ is an
+episode $e_t = (r_i, c_i, o_i)_{i=1}^{n_t}$: in turn $i$, the model reasons ($r_i$), runs a shell command ($c_i$), and
+reads the output ($o_i$). The episode ends with a patch $p_t$. A memory is a store $\mem$ with two operations,
+\begin{align}
+\mem_t &= \mathrm{write}(\mem_{t-1}, \task_t, e_t, p_t), \\
+k_{t+1} &= \mathrm{read}(\mem_t, \task_{t+1}),
+\end{align}
+where $k_{t+1}$ is what the agent is given before it starts on $\task_{t+1}$.
+
+Streams come in two kinds. In a \emph{shared tree}, task $\task_{t+1}$ starts from the code that the agent left after
+$\task_t$, including its mistakes. This is how a maintainer works. With \emph{fresh checkouts}, every task starts from the
+project's own history, and nothing that the agent did earlier is in the code.
+
+We hold the memory to one rule. Hidden tests decide whether a patch is correct, and their verdict is never an input to
+$\mathrm{write}$ or $\mathrm{read}$. A deployed agent has no such oracle, and a memory that is told the verdict learns
+something about its work that the agent could not have known.
+
+\subsection{What Is Stored: The Evidence Graph}
+\label{sec:graph}
+
+\method keeps one graph per repository, with four kinds of nodes (\cref{fig:overview}, left).
+
+\textbf{Step.} One turn of the agent: its reasoning, its command, and a short form of the output. If the command ran
+tests, the node keeps the parsed result, that is, how many passed and which failed. A step is marked as a \emph{dead end}
+if it edited a file that the final patch does not touch, or if it failed and no later step built on it.
+
+\textbf{Work state.} One per task, solved or not: how the task ended, which files changed, what the agent's own test runs
+showed before its first edit and when it left, and its own patch. If the agent edited after its last test run, the node
+says that the result was never tested. It also says whether the patch is in the code that the agent will see next: in a
+shared tree it is, with fresh checkouts it is not.
+
+\textbf{Environment.} One per repository, updated after every task: the last command that ran the tests, and what is not
+available, such as a network connection.
+
+\textbf{Task.} The task statement. It serves as an entry point for retrieval and is not shown to the agent.
+
+Four kinds of edges connect the nodes. A step \emph{builds on} the step before it and on the latest earlier step that
+touched one of the same files. The last step \emph{leaves} a work state, the work state \emph{works on} its task, and each
+task points to the \emph{next} one. Steps and work states also carry an outcome, taken from the agent's own last check. It is
+\emph{passed} if the last test run after the last edit showed no failure, \emph{failed} if it did or if the agent never
+submitted, and \emph{unchecked} if there was no such run.
+
+\subsection{Writing}
+\label{sec:writing}
+
+Work states and the environment are read off the agent's commands and their outputs by fixed rules, with no model call.
+They record what happened, not what a model says about it. Steps are stored as they are and shortened late: only when a
+step is recalled for the first time does the agent's model, with thinking off, compress it to at most 40 words. Most steps
+are never recalled and cost no more than an embedding. When a new step repeats one from an earlier task, the two are
+merged, outright if their embeddings are nearly identical, and after a one-line decision by the model if they are only
+similar.
+
+\subsection{Reading}
+\label{sec:reading}
+
+Every node has an embedding $\mathbf{x}_v$. For a new task with embedding $\mathbf{q}$, we take the most similar steps,
+work states, and tasks as the seed set $S$. Each kind is searched separately, so that many similar steps cannot crowd out the
+one work state that matters. From the seeds, activation spreads over the edges, in either direction, for $H$ hops:
+\begin{align}
+a^{(0)}_v &= \mathbb{1}[v \in S]\, \max\bigl(0, \cos(\mathbf{q}, \mathbf{x}_v)\bigr), \\
+m^{(h)}_{u \to v} &= \frac{\gamma\, w_{uv}}{\sqrt{d_u}} \bigl( a^{(h-1)}_u - m^{(h-1)}_{v \to u} \bigr), \\
+a^{(h)}_v &= \sum\nolimits_{u} m^{(h)}_{u \to v}, \\
+s_v &= \pi_v \sum\nolimits_{h=0}^{H} a^{(h)}_v . \label{eq:score}
+\end{align}
+Here $m^{(0)} = 0$, $w_{uv}$ is the weight of the edge's type, $d_u$ is the number of edges of $u$, and $\gamma$ is the share
+that one hop keeps.
+Dividing by $\sqrt{d_u}$ stops hubs from flooding their neighbours, and subtracting $m^{(h-1)}_{v \to u}$ stops activation
+from bouncing straight back. The prior $\pi_v$ raises nodes whose outcome is \emph{passed} and lowers failed ones and dead
+ends. \Cref{tab:settings} lists all values.
+
+Steps are shown in the order of $s_v$, up to 400 tokens. Work states matter through the code they changed, so files come
+first: states whose changed files are named in the new task lead, then the order of $s_v$ decides, then recency. At most
+four are shown. Together with the environment node, which is always shown, they may take 2,400 tokens.
+
+\subsection{Where It Goes: Two Channels}
+\label{sec:channels}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/channels.pdf}
+\caption{\textbf{One recall, two channels}, shortened from the fourth task of the stream in \cref{fig:case}. Left: the
+agent reads the state of its earlier work next to the new issue. Right: the recalled steps open its thinking, and the
+model goes on from there.}
+\label{fig:channels}
+\end{figure*}
+
+The two kinds of evidence play different roles, so they return in different places (\cref{fig:channels}).
+
+\textbf{State goes into the prompt.} The agent reads its environment node and its work states next to the new issue, under
+the heading ``Notes from your earlier work on this repository''. This is reference material: the agent can come back to it
+and compare it with what its commands show.
+
+\textbf{Reasoning goes into the thinking.} Recalled steps are what the model would otherwise have to think through again, so
+we place them where it thinks. We open the model's first thinking phase with ``Let me recall what I found in earlier tasks
+on this repository'', add the steps, grouped by the task they come from, and close with a sentence that turns to the
+current issue. The model continues from that point.
+
+The agent gets no instructions on how to use either part. Every token that the memory reads, writes, or adds to the
+context is charged to it in our experiments.

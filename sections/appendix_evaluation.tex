@@ -1,0 +1,46 @@
+\section{Evaluation Details}
+\label{app:evaluation}
+
+\paragraph{Benchmarks.} We run every task whose reference patch passes its tests in our containers: 60 chains of five bugs
+from ChainSWE, 220 of the 273 tasks of SWE-Bench-CL, and 117 of the 118 tasks in the Lite split of SWE-ContextBench.
+
+\paragraph{Three faults that changed comparisons.} An evaluation of agents with memory is easy to get wrong. We found and
+corrected three faults in our own pipeline. Each of them changed the comparison between methods or hid most of it, which is
+why we report them.
+\begin{itemize}
+\item \emph{Network access.} With an open network, agents downloaded a later release of the package that they were meant to
+fix, and copied the fix from it. Without memory this happened in 2.5 to 11\% of later tasks. With a memory it rose to as
+much as 33\%, because the memory passes the trick on to the next task. All containers now run without a network, and the
+repository holds no commits later than the task.
+\item \emph{Grading in a used container.} Files that an agent leaves in its container can break the benchmark's test
+script. On the two benchmarks with fresh checkouts, 13.6\% of the results had been graded as failed whatever the patch, at
+rates from 11 to 21\% depending on the method. We grade every patch in a new container.
+\item \emph{The handover between bugs.} In a chain, the agent's patch is committed before the next bug starts. In our first
+runner this step failed without a message, and later bugs were graded against incomplete test files. Running the reference
+fixes of all chains in sequence exposed the fault: 199 of 300 passed. After the correction, 299 do.
+\end{itemize}
+
+\paragraph{Replies without a valid command.} If a reply holds exactly one command in a malformed block, we run it. If it
+holds none, we sample again within the same turn, and the tokens count. This applies to every method alike.
+
+\paragraph{Statistics.} For each task we average over seeds, take the difference between two methods, and resample the
+tasks 2,000 times to obtain a 95\% interval. The bugs of one chain are not independent, so we also resampled whole chains
+on ChainSWE. The intervals hardly change: \ci{3.0}{7.8} against no memory, \ci{1.8}{7.3} against CoReMem, \ci{2.2}{7.9}
+against A-MEM, and \ci{3.2}{10.7} against Graphiti. \Cref{fig:split} uses whole chains throughout.
+
+\paragraph{Tokens.} We count the full prompt in every turn. A provider that caches prompts would charge less for the part
+that repeats. The tokens of the embedding model are not counted.
+
+\paragraph{Baselines.} All memories run on the agent's model with thinking off for their own calls, and on the same
+embedding model. \emph{CoReMem}: the agent ends each task with an anchor note of at most 10 lines, written with the
+authors' instruction, and reads its most recent notes, up to 30,000 characters, in the next task. We do not reproduce the
+training of the agent's model that the paper adds. \emph{A-MEM}: one note per step and one per task, created, linked, and
+updated with the authors' prompts. The agent reads the 10 notes closest to the task and the notes linked to them, up to
+30,000 characters. \emph{Graphiti} (version 0.32.1): the transcript enters the library in episodes of a few steps, and the
+agent reads the 10 facts and 10 entity summaries that its hybrid search returns.
+
+\paragraph{Compute.} We serve the model with vLLM \citep{kwon2023vllm} on one node with four NVIDIA B200 GPUs and embed with
+Qwen3-Embedding-0.6B \citep{zhang2025qwen3embedding}. One seed of four methods on the 300 bugs of ChainSWE takes about 4.6
+hours. Run side by side on one server, the agent needs 281 seconds per later bug with \method, 199 with CoReMem, and 150
+without memory, not counting the writing of the memory between tasks.
+\todo{Add the link to the anonymized code.}

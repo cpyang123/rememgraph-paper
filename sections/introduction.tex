@@ -1,0 +1,57 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/case.pdf}
+\caption{\textbf{Whose failure is it?} A stream of five bugs in one small package. The agent's third fix breaks a case that
+used to work. One task later, the agent without memory sees a failing test and sets it aside. With the evidence of its
+earlier work, it finds the cause in its own change. Counts are over five seeds, and each quote comes from one of them. The
+failing test is one of the benchmark's tests for bug 3, which our runner leaves in the tree (\cref{sec:where}).}
+\label{fig:case}
+\end{figure}
+
+Most software work is maintenance: a stream of related bug reports and changes to one codebase, each building on the
+last. Coding agents are starting to take on this work. They resolve a growing share of real GitHub issues
+\citep{jimenez2024swebench,yang2024sweagent}, and new benchmarks evaluate them on whole streams of tasks, where later
+tasks depend on what earlier ones found, changed, or left unfinished
+\citep{joshi2025swebenchcl,jin2026chainswe,deng2026swemilestone}. Because an agent starts each task with an empty context,
+a fast-growing line of work gives it a memory of earlier ones: facts \citep{chhikara2025mem0}, workflows
+\citep{wang2025awm}, strategies \citep{zhang2026ace,ouyang2026reasoningbank}, or notes that the agent writes to its
+future self \citep{li2026coremem}.
+
+These memories keep the lesson and drop the work. They store conclusions, such as where a function lives, how the tests
+run, or what fixed the last bug. They discard the agent's \emph{working evidence}: the steps it reasoned through, the
+tests it ran and what they showed, and the state in which it left the code. \Cref{fig:case} shows what that loss can
+cost. An agent works through five bugs in a small Python package. Its third fix breaks a case that used to work, and
+nothing tells the agent so. During the next task it sees a failing test. Without memory, it decides in all five runs that
+the failure was there before it, and moves on. The failure is its own. Given the evidence of its earlier work, the same
+agent connects the failure to its own change, repairs it, and solves the bug in four of five runs.
+
+Two choices decide whether such evidence reaches the agent. The first is \emph{what is stored}. A list of lessons cannot
+tell an agent whose failure it is looking at. For that it needs its own patch, its own test results, and the knowledge
+of whether that patch is in the code in front of it. The second is \emph{where it is returned}. Current memories put
+everything they recall into the prompt. Yet most agents now run on reasoning models, which think before they act, and
+text placed inside that thinking can steer them better than prompting does \citep{wu2025thinking}. A finding that the
+agent would otherwise have to think through again belongs in its thinking. A fact about the state of the code belongs in
+the prompt, where the agent can check it against what it sees.
+
+We introduce \method, a memory of working evidence for coding agents (\cref{fig:overview}). After every task, solved or
+not, it adds to a graph: the steps of the agent's reasoning with the commands they led to, a \emph{work state} that
+records how the task ended, what changed, and which tests passed, and an \emph{environment} node with what the agent
+learned about running the project. Before the next task, it recalls through two channels. The state of earlier work goes
+into the prompt, and the most relevant reasoning steps open the model's thinking, in its own voice. Nothing in the memory
+comes from a grader. It holds only what the agent itself could see.
+
+We make four contributions:
+\begin{itemize}
+\item \textbf{Working evidence as memory.} We represent an agent's own reasoning, test results, and code state in a graph
+that is written after every task, without a verdict on whether the task was solved (\cref{sec:method}).
+\item \textbf{Two-channel recall.} We return state through the prompt and reasoning through the thinking. Moving the same
+reasoning steps into the prompt costs 4.5 to 11.6 points across three benchmarks (\cref{sec:ablation}).
+\item \textbf{A controlled comparison.} With one agent, containers without network access, and up to five seeds, \method
+solves 29.2\% of later ChainSWE bugs against 24.0\% without memory, while note-based and graph-based memories show no
+measurable gain. Where every task starts from a clean checkout, it is level with the best of them (\cref{sec:main}).
+\item \textbf{Where the gain comes from.} The gain concentrates on bugs that depend on earlier, unfinished fixes
+(\cref{sec:where}). The edges of the graph, in contrast, add nothing that we can measure (\cref{sec:ablation}).
+\end{itemize}

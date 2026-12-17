@@ -1,0 +1,111 @@
+\section{Method Details}
+\label{app:method}
+
+\Cref{tab:settings} lists the settings. They were chosen on ChainSWE, SWE-Bench-CL, and SWE-ContextBench with seeds 17 to
+19, and are the same on every benchmark except for the number of turns.
+
+\input{tables/settings}
+
+\paragraph{Size of the graph.} Graphs stay small. The 60 chains of one ChainSWE seed leave about 9,100 nodes, or 150 per
+chain, and the 7 streams of SWE-Bench-CL about 5,000, or 700 per stream. A later ChainSWE task is shown 2.4 steps and 2.5
+work states on average, 1,729 tokens in all.
+
+\paragraph{What the agent reads.} The prompt part and the thinking part have the form below, with the content in angle
+brackets filled in. The thinking part stays in the history as the reasoning of the first reply.
+
+{\small
+\begin{verbatim}
+Notes from your earlier work on this repository:
+
+ENVIRONMENT, from my earlier tasks here:
+- No network access: `<command>` failed (<error>). Downloads (pip, curl, wget) and git fetch do
+  not work here, and no later version of this project can be fetched. Work from the code in the
+  repository.
+- Tests run with: `<command>`
+
+<id> MY WORK on an earlier task: <start of the task statement>
+   How it ended: I submitted.
+   Files I changed: <files>
+   Other files I worked in: <files>
+   Tests before my first edit: <passed, failed, failing tests>  ($ <command>)
+   Tests when I left: <passed, failed, failing tests>  ($ <command>)
+   What I changed (my own diff; it is in the working tree now):
+   <diff>
+\end{verbatim}
+
+\begin{verbatim}
+Let me recall what I found in earlier tasks on this repository.
+
+Earlier task (my last check passed; what I left is in my notes as <id>): "<start of the statement>"
+My steps on it, in order:
+- <id> <summary of the step>
+   $ <command>
+   => exit 0: <short output or test result>
+
+That was from earlier tasks. Now the current issue: let me look at it carefully, reusing anything
+above that still applies.
+\end{verbatim}
+}
+
+Two lines change with the situation. If the last edit came after the last test run, the work state says ``My last test run
+was BEFORE my last edit'' and ``the state I left was not tested''. With fresh checkouts, it says that the diff was ``made
+on that task's own checkout'' and ``is NOT in the working tree of a later task''.
+
+\paragraph{Prompts of the memory.} Two steps of the method call a model. The first prompt shortens a step when it is recalled
+for the first time. The second decides whether two similar steps are the same.
+
+{\small
+\begin{verbatim}
+You maintain a memory of an AI software agent's reasoning. Below is one task it worked on, as
+numbered steps: the agent's reasoning, the command it ran, and what came back.
+Task outcome: {outcome}.
+
+Rewrite the REASONING of every step so that it is short (at most {max_words} words) but keeps
+every concrete finding a future agent on the same repository could reuse: file paths, function
+names, what a check revealed, why a choice was made, what failed and why. Keep the step count
+and order; do not drop or merge steps; do not change the commands.
+
+Reply with ONLY a JSON array of strings, one per step, in order.
+
+Steps:
+{steps}
+\end{verbatim}
+
+\begin{verbatim}
+You maintain a graph memory of an AI software agent's reasoning steps for one repository. A NEW
+step is about to be stored. Below are the most similar STORED steps.
+
+Decide: if the new step states the same finding or performs the same action for the same purpose
+as a stored step (so keeping both would be redundant), answer `MERGE <id>`; otherwise answer
+`ADD`. Reply with exactly one line.
+
+NEW:
+{new}
+
+STORED:
+{stored}
+\end{verbatim}
+}
+
+The outcome in the first prompt is the agent's own last check.
+
+\paragraph{Prompt of the agent.} Every method uses the same system prompt. It does not mention memory.
+
+{\small
+\begin{verbatim}
+You are a software engineer fixing an issue in a Python repository.
+The repository is checked out at {repo_dir}. Every command you give runs there in a fresh bash
+shell: environment variables and directory changes do not persist between commands, files do.
+
+Reply with a brief explanation followed by EXACTLY ONE command in a fenced block:
+[...]
+Rules:
+- Exactly one bash block per reply. Look at the code before you edit it (grep -n, sed -n, cat).
+- Edit files with commands: a python heredoc script, sed -i, or cat > file <<'EOF'.
+- Fix the source code. Do not edit or add test files: hidden tests will check your fix.
+- Interactive programs (editors, pagers, REPLs) are not available. Keep outputs short.
+- Before you finish, check the fix: run the existing tests for the code you changed, or a short
+  script that exercises the reported behaviour.
+- When the fix is complete, reply with the single command: echo {submit}
+\end{verbatim}
+}

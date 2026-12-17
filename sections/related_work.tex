@@ -1,0 +1,46 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Memory for language agents.}
+Early work manages the agent's context as a memory hierarchy \citep{packer2023memgpt} or lets the agent reflect on failed
+attempts at the same task \citep{shinn2023reflexion}. Later systems distil experience so that it transfers between tasks:
+into facts \citep{chhikara2025mem0}, workflows \citep{wang2025awm}, evolving cheat sheets and playbooks
+\citep{suzgun2026dynamic,zhang2026ace}, or strategies learned from successes and failures
+\citep{ouyang2026reasoningbank}. For software engineering, SWE-Exp \citep{chen2025sweexp} builds a bank of repair
+experience, MemOp \citep{guo2026memop} optimizes memories by their measured effect downstream, REM \citep{chen2026rem}
+decides inside the agent's loop when a past record is needed, and \citet{wang2026repomemory} turn the commit history into
+a memory for locating faults. Closest to us is CoReMem \citep{li2026coremem}, which also targets successive tasks on an
+evolving repository: the agent writes a compact note of repository locations and executable checks for the next task. We
+compare against it in \cref{sec:main}. Whether such memories pay off is not settled. Episodic memory has been found to add
+noise \citep{lindenbauer2025ctimrover}, and dedicated memory systems often fall behind plain retrieval from the raw history
+\citep{he2026memorytax}. All of these systems store what was concluded, and several rely on a label of success. \method
+stores what was done and how the code was left, and uses only what the agent itself observed.
+
+\paragraph{Graph-structured memory.}
+Zep \citep{rasmussen2025zep} keeps facts in a temporal knowledge graph, and A-MEM \citep{xu2025amem} links notes that
+evolve as new ones arrive. HippoRAG~2 \citep{gutierrez2025hipporag2} and Synapse \citep{jiang2026synapse} retrieve by
+spreading relevance from the query over a graph, as we do. For code, KGCompass \citep{yang2025kgcompass} links issues and
+pull requests to code entities, and PRAXIS \citep{jiang2027praxis} organizes tacit domain knowledge on a code dependency
+graph. MemTrace \citep{xu2026memtrace} is closest in content: it stores execution traces with their order and
+dependencies, so that an agent can rebuild its state \emph{within} one long task after its context is refreshed. We carry
+evidence \emph{across} tasks, return part of it through the model's thinking, and measure what the edges contribute by
+taking them away.
+
+\paragraph{Reusing reasoning.}
+Graph of Thoughts \citep{besta2024got} structures the reasoning on a single problem. Retrieval-of-Thought
+\citep{ahmed2026rot} assembles earlier thought steps into a template for a new one, and others distil recurring reasoning
+into skills or behaviours \citep{zhao2026reasoningskills,didolkar2025metacognitive}. A separate line writes directly into
+the thinking phase: instructions \citep{wu2025thinking}, the insights of a specialist model \citep{he2026sentsr}, or solved
+examples \citep{singh2026thinkretrieve}. On cost, TokenEconomizer \citep{li2026tokeneconomizer} learns where a coding agent
+wastes tokens over a sequence of tasks, and \citet{wisznia2026thinkorremember} analyse when keeping earlier reasoning is
+cheaper than dropping it. Most of this work reuses general strategies on self-contained problems. We return an agent's own
+steps on the same codebase to the place where it thinks, and pair them with the state of that code.
+
+\paragraph{Benchmarks for streams of tasks.}
+SWE-bench \citep{jimenez2024swebench} poses isolated issues. SWE-Bench-CL \citep{joshi2025swebenchcl} orders them into one
+stream per repository, and SWE-ContextBench \citep{zhu2026swecontextbench} groups issues that share context. In ChainSWE
+\citep{jin2026chainswe}, each bug is fixed in the code that the previous fix left behind, so an agent's mistakes stay with
+it. Other benchmarks cover interdependent sessions beyond coding \citep{he2026memoryarena}, streams of larger milestones
+\citep{deng2026swemilestone}, and coding tasks paired with relevant earlier experience
+\citep{fan2026vibemembench,chen2026memdevbench}. We evaluate on the first three streams. They differ in the property that
+turns out to matter: whether the agent's earlier work is still in the code.

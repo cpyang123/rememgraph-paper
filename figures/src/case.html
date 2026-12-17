@@ -1,0 +1,22 @@
+<!doctype html><html data-size="312 256"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+@page{size:3.25in 192pt;margin:0}
+body{width:234pt;height:192pt;overflow:hidden}
+.chain{display:flex;align-items:center;justify-content:space-between;height:20pt;margin-bottom:5pt}
+.bug{width:38pt;height:20pt;border-radius:4pt;border:1pt solid var(--line);background:var(--pale);display:flex;align-items:center;justify-content:center}
+.bug.src{background:var(--state-bg);border-color:var(--state);font-weight:bold}
+.bug.hit{border-style:dashed;border-color:var(--ink);background:#fff}
+.bug.now{border-style:solid;border-width:1.4pt;border-color:var(--ink);font-weight:bold}
+.arr{flex:1;height:0;border-top:1pt solid var(--line);margin:0 1.5pt;position:relative}
+.arr:after{content:"";position:absolute;right:-.5pt;top:-3pt;border:2.6pt solid transparent;border-left:4pt solid var(--line);border-right:0}
+p{margin-bottom:4pt}
+.card{border-radius:4pt;padding:5pt 7pt 5pt 9pt;margin-top:5pt;position:relative;background:var(--pale);overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3pt;background:var(--line)}
+.card.ours{background:var(--step-bg)} .card.ours:before{background:var(--step)}
+.head{display:flex;justify-content:space-between;font-weight:bold}
+</style></head><body>
+<div class="chain"><div class="bug">Bug 1</div><div class="arr"></div><div class="bug">Bug 2</div><div class="arr"></div><div class="bug src">Bug 3</div><div class="arr"></div><div class="bug now">Bug 4</div><div class="arr"></div><div class="bug hit">Bug 5</div></div>
+<p><b>Bug 3.</b> The agent loosens how package names are matched. Its own test run passes, but the change breaks one regression test of this bug.</p>
+<p><b>Bug 4.</b> A different issue on the same code. The agent runs the tests and sees a failure. Whose is it?</p>
+<div class="card"><div class="head"><span>No memory</span><span>solved in 0 of 5 runs</span></div>“That failure is pre-existing (it fails without my change too) and unrelated”</div>
+<div class="card ours"><div class="head"><span>ReMemGraph</span><span>solved in 4 of 5 runs</span></div>“The failing test is caused by the hyphen/<wbr>underscore regex from my earlier task”</div>
+</body></html>
