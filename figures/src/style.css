@@ -3,7 +3,7 @@
 @font-face{font-family:NS;font-weight:bold;src:url(fonts/NimbusSans-Bold.ttf)}
 @font-face{font-family:NS;font-style:italic;src:url(fonts/NimbusSans-Italic.ttf)}
 @font-face{font-family:NM;src:url(fonts/NimbusMonoPS-Regular.ttf)}
-:root{--ink:#191919;--soft:#555;--line:#8a8a8a;--pale:#f4f4f2;
+:root{--ink:#191919;--soft:#555;--line:#6e6e6e;--pale:#fff;
   --step:#257de0;--step-bg:#e6f0fc;--state:#f47230;--state-bg:#fdebe1;--env:#00b894;--env-bg:#dff6f0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff;color:var(--ink);font:10pt/12pt NS,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}

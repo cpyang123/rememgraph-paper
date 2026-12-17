@@ -16,7 +16,7 @@ for f in (HERE / "fonts").glob("*.ttf"):
     fm.fontManager.addfont(str(f))
 plt.rcParams.update({"font.family": "Nimbus Sans", "font.size": 10, "pdf.fonttype": 42, "axes.linewidth": 0.6})
 
-INK, SOFT, GRID, OURS, REST = "#191919", "#555555", "#dddddd", "#257de0", "#8a8a8a"
+INK, SOFT, GRID, OURS, REST = "#191919", "#555555", "#c8c8c8", "#257de0", "#777777"
 ROWS = ["ReMemGraph", "CoReMem", "A-MEM", "Graphiti"]
 d = json.loads((HERE / "gain_split.json").read_text())
 

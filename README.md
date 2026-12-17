@@ -47,18 +47,21 @@ Results that are still missing:
 
 Text to complete:
 
-- AI disclosure statement and impact statement: confirm wording and titles against the author
-  instructions.
+- AI use statement: the authors must confirm that it describes their use of AI tools. It is required,
+  like the impact statement, and both sit before the references, outside the page limit. The official
+  example paper titles it "AI Use Statement"; the author instructions call it AI disclosure statement.
 - Link to the anonymized code (Appendix A).
 - `wu2025thinking` is cited as a preprint. It has a NeurIPS 2025 listing that may be a workshop version.
 
 ## Before submission
 
 - [ ] Compile with the official style, clear every error and warning, and check the eight-page limit.
-- [ ] Abstract: one paragraph. It has eight sentences and about 240 words; check the length that the
-      author instructions ask for.
-- [ ] Figures: all text is 10 pt at printed size and no Type 3 fonts are embedded. Check again after any
-      change to a figure.
+- [ ] Abstract: one paragraph of six sentences and about 230 words. The official example paper asks
+      for roughly 4 to 6 sentences.
+- [ ] Figures: all text is 10 pt at printed size, no Type 3 fonts are embedded, no text sits on a grey
+      background and no graphic carries a title (rules of the official example paper). Check again after
+      any change to a figure.
+- [ ] Citations with several keys are in order of year.
 - [ ] Read the reviews a critical reader would write and answer them in the text.
 - [ ] Every author reads every part, the notation above all.
 - [ ] Bibliography: capitalization of titles and venues, published versions of preprints.

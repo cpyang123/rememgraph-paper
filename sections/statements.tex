@@ -1,4 +1,13 @@
-% Both statements are outside the page limit. Check their titles and wording against the ICML 2027 author instructions.
+% Both statements are required, unnumbered, placed before the references, and outside the page limit
+% (official example paper of ICML 2027: "AI Use Statement" and "Impact Statement").
+\section*{AI Use Statement}
+
+\todo{The authors must confirm that this paragraph describes their use of AI tools, and adjust it.} Large language models
+are the subject of this work and were also used as tools throughout it. We used an AI coding assistant to write and review
+the code of the experiments, to launch and monitor runs, to analyse the stored results, to draw the figures, to search for
+related work, and to draft and edit the text of this paper. The authors designed the study, decided what to run and what to
+claim, and are responsible for all content.
+
 \section*{Impact Statement}
 
 This paper aims to make coding agents more dependable over long periods of work on one codebase. A memory of working
@@ -7,9 +16,3 @@ patches. It should be protected like the repository itself, and deleting somethi
 deleting it from the memory. Memory can also carry a mistake forward. Because \method stores evidence as separate,
 readable nodes, a person can find the node that an agent relied on, inspect it, and remove it. We see no other
 consequences that are specific to this work.
-
-\section*{AI Disclosure Statement}
-
-\todo{The authors must confirm this paragraph and complete it.} Large language models are the subject of this work and
-were also used as tools in it: to write and review code for the experiments, to analyse stored runs, and to draft and edit
-text and figures. The authors are responsible for all content.

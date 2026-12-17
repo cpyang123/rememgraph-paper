@@ -1,8 +1,8 @@
 """Writes overview.html (the graph and the two channels). Coordinates are printed points; 486 x 206 pt."""
 from pathlib import Path
 W, H = 486, 206
-INK, SOFT, LINE = "#191919", "#555555", "#8a8a8a"
-C = {"step": ("#257de0", "#e6f0fc"), "state": ("#f47230", "#fdebe1"), "env": ("#00b894", "#dff6f0"), "task": (LINE, "#f4f4f2")}
+INK, SOFT, LINE = "#191919", "#555555", "#6e6e6e"
+C = {"step": ("#257de0", "#e6f0fc"), "state": ("#f47230", "#fdebe1"), "env": ("#00b894", "#dff6f0"), "task": (LINE, "#ffffff")}
 o = []
 
 
@@ -48,11 +48,11 @@ for kind, name, l1, l2 in (("step", "Step", "reasoning, command", "and output of
     if l2:
         text(23, y + 27.6, l2)
     y += 44
-text(0, 204, "Never: the grader’s verdict", fill=SOFT, style="font-style:italic")
+text(0, 202.5, "Never: the grader’s verdict", fill=SOFT, style="font-style:italic")
 
 # ---------------------------------------------------------------- middle: the graph
 gx = 138
-o.append(f'<rect x="{gx}" y="16" width="186" height="189" rx="6" fill="#fbfbfa" stroke="#dddddd" stroke-width="0.8"/>')
+o.append(f'<rect x="{gx}" y="16" width="186" height="189" rx="6" fill="#ffffff" stroke="{LINE}" stroke-width="0.8"/>')
 text(gx, 9, "Evidence graph of the repository", bold=True)
 node("env", gx + 94, 32, label="environment", w=70)
 rows = [(70, "Task 1", (0, 1, 0)), (118, "Task 2", (0, 0, 0)), (166, "Task 3", (1, 1, 0))]
@@ -70,7 +70,7 @@ for i, (yy, name, on) in enumerate(rows):
     node("state", wx, yy, label="work state", w=54)
 text(gx + 62, 86, "builds on", anchor="middle", fill=SOFT)
 text(gx + 113, 86, "leaves", anchor="middle", fill=SOFT)
-o.append(f'<rect x="{gx+73}" y="45" width="42" height="11" fill="#fbfbfa"/>')
+o.append(f'<rect x="{gx+73}" y="45" width="42" height="11" fill="#ffffff"/>')
 text(gx + 94, 53.6, "works on", anchor="middle", fill=SOFT)
 text(gx + 23, 96.6, "next", fill=SOFT)
 for yy, name, _ in rows:
@@ -83,7 +83,7 @@ text(rx, 9, "Before the next: read", bold=True)
 
 
 def panel(y, h, title, color):
-    o.append(f'<rect x="{rx}" y="{y}" width="134" height="{h}" rx="5" fill="#ffffff" stroke="{color}" stroke-width="1.3"/>')
+    o.append(f'<rect x="{rx}" y="{y}" width="133" height="{h}" rx="5" fill="#ffffff" stroke="{color}" stroke-width="1.3"/>')
     text(rx + 8, y + 13.5, title, bold=True)
 
 
@@ -101,7 +101,7 @@ text(rx + 8, 178, "the model goes on")
 text(rx + 8, 190, "from here …")
 text(rx + 8, 0, "")
 # channel arrows
-edge(f"M{gx-13} 110H{gx-3.5}", INK, 1.8, head="k")
+edge(f"M{gx-19} 110H{gx-3.5}", INK, 1.8, head="k")
 edge(f"M{gx+186} 60H{rx-4}", C["state"][0], 1.8, head="o")
 edge(f"M{gx+186} 160H{rx-4}", C["step"][0], 1.8, head="b2")
 heads = "".join(f'<marker id="{i}" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="{s}" markerHeight="{s}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L6 3L0 6Z" fill="{c}"/></marker>'
