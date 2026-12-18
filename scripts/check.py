@@ -5,7 +5,8 @@
 Reports unescaped percent signs, unbalanced braces and environments, labels that are missing or
 defined twice, citation keys that are not in references.bib (and entries never cited), missing
 input files and figures, verbatim lines that are too long for the page, and the word count of the
-main text (ICML allows eight pages).
+main text (ICML allows eight pages). Two rules of the ICML example paper are checked as well: several
+keys in one citation are in order of year, and the abstract has at most six sentences.
 """
 import re
 import sys
@@ -102,6 +103,19 @@ problems += [f"cited but not in references.bib: {k}" for k in sorted(cites - set
 problems += [f"reference to a missing label: {r}" for r in sorted(refs - set(labels))]
 problems += [f"duplicate bib key: {k}" for k in sorted({k for k in keys if keys.count(k) > 1})]
 unused = sorted(set(keys) - cites)
+
+# ICML's example paper: several keys in one \cite go in order of year; the abstract has roughly 4 to 6 sentences
+years = {m.group(1): int(m.group(2)) for m in re.finditer(r"@\w+\{([^,\s]+),.*?year\s*=\s*\{?(\d{4})", bib, re.S)}
+for path, raw in texts.items():
+    for m in re.finditer(r"\\cite[tp]?\*?(?:\[[^\]]*\])*\{([^}]+)\}", strip(raw)):
+        ks = [k.strip() for k in m.group(1).split(",")]
+        ys = [years.get(k, 0) for k in ks]
+        if ys != sorted(ys):
+            problems.append(f"{path.relative_to(ROOT)}: citation keys not in order of year: {', '.join(ks)}")
+abstract = re.sub(r"\\(begin|end)\{abstract\}", "", strip((ROOT / "sections" / "abstract.tex").read_text()))
+sentences = len(re.findall(r"[.!?](?=\s+[A-Z\\]|\s*$)", abstract.strip()))
+if sentences > 6:
+    problems.append(f"sections/abstract.tex: {sentences} sentences (the ICML example paper asks for roughly 4 to 6)")
 unreferenced = sorted(k for k in set(labels) - refs if k.split(":")[0] in ("fig", "tab"))
 problems += [f"figure or table never referenced: {k}" for k in unreferenced]
 
