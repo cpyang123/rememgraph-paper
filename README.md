@@ -38,7 +38,7 @@ Results that are still missing:
 
 - Table 1, row "None, highest effort": three cells. Runs are queued for SWE-Bench-CL and
   SWE-ContextBench. Section 4.3 uses an earlier version of the method for this comparison until then.
-- Table 1, A-MEM and Graphiti on SWE-ContextBench: runs are queued.
+- Table 1, Graphiti on SWE-ContextBench: the run is in progress (A-MEM was filled in on December 18).
 - ChainSWE with only the agent's changes carried over between bugs. Our runner also keeps the reference
   tests of graded bugs (Section 4.5 and Limitations). The headline is provisional until this rerun.
 - The last two columns of Table 2 were measured on the version without own evidence, which took task
