@@ -39,9 +39,13 @@ Results that are still missing:
 - Table 1, row "None, highest effort": three cells. Runs are queued for SWE-Bench-CL and
   SWE-ContextBench. Section 4.3 uses an earlier version of the method for this comparison until then.
 - Table 1, Graphiti on SWE-ContextBench is filled in, with a footnote: its search failed on 5 of 107 tasks
-  (a lone underscore in the task text). Decide whether to fix the search call and rerun it.
+  (a lone underscore in the task text). The search call is fixed since 2026-12-18 and the three runs are
+  queued again (job 2255977). When they finish, replace the cell and drop the footnote and the sentences
+  on the fault in Appendix A.
 - ChainSWE with only the agent's changes carried over between bugs. Our runner also keeps the reference
-  tests of graded bugs (Section 4.5 and Limitations). The headline is provisional until this rerun.
+  tests of graded bugs (Section 4.5 and Limitations). The headline is provisional until this rerun. The
+  runner switch for it exists since 2026-12-18 (`benchmark.reference_tests=drop`); the runs are not
+  submitted yet.
 - The last two columns of Table 2 were measured on the version without own evidence, which took task
   outcomes from the grader. Repeat them on the full method, or keep the disclosure in Appendix C.1.
 - A second agent model with the full method, and chains that played no part in the design.
