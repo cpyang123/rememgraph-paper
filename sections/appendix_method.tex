@@ -13,7 +13,7 @@ work states on average, 1,729 tokens in all.
 \paragraph{What the agent reads.} The prompt part and the thinking part have the form below, with the content in angle
 brackets filled in. The thinking part stays in the history as the reasoning of the first reply.
 
-{\small
+{\fontsize{8}{9.5}\selectfont  % the style sets \small and \footnotesize both to 9pt; 99 characters need 8pt
 \begin{verbatim}
 Notes from your earlier work on this repository:
 
@@ -54,7 +54,7 @@ on that task's own checkout'' and ``is NOT in the working tree of a later task''
 \paragraph{Prompts of the memory.} Two steps of the method call a model. The first prompt shortens a step when it is recalled
 for the first time. The second decides whether two similar steps are the same.
 
-{\small
+{\fontsize{8}{9.5}\selectfont
 \begin{verbatim}
 You maintain a memory of an AI software agent's reasoning. Below is one task it worked on, as
 numbered steps: the agent's reasoning, the command it ran, and what came back.
@@ -91,7 +91,7 @@ The outcome in the first prompt is the agent's own last check.
 
 \paragraph{Prompt of the agent.} Every method uses the same system prompt. It does not mention memory.
 
-{\small
+{\fontsize{8}{9.5}\selectfont
 \begin{verbatim}
 You are a software engineer fixing an issue in a Python repository.
 The repository is checked out at {repo_dir}. Every command you give runs there in a fresh bash

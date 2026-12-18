@@ -5,15 +5,20 @@ Draft of the ReMemGraph paper for ICML 2027 (abstract January 14, paper January 
 ## Open it in Overleaf
 
 1. New Project, then Import from GitHub (or Upload Project with a zip of this folder).
-2. Add the official ICML 2027 style files next to `main.tex`: `icml2027.sty`, `icml2027.bst`, and the
-   `fancyhdr.sty`, `algorithm.sty` and `algorithmic.sty` that come in the same zip.
-3. Compile `main.tex` with pdfLaTeX.
+2. Compile `main.tex` with pdfLaTeX.
 
-Until the style files are there, `preamble/standin.tex` gives a plain two-column layout with a red notice,
-so the project still compiles. Page count and fonts are only right with the official files.
+The official ICML 2027 style files are in the project, next to `main.tex`: `icml2027.sty`, `icml2027.bst`,
+`fancyhdr.sty`, `algorithm.sty` and `algorithmic.sty`, unchanged from
+`https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip` as downloaded on 2026-12-18. If they are
+ever missing, `preamble/standin.tex` gives a plain two-column layout with a red notice, so the project still
+compiles; page count and fonts are only right with the official files.
 
-**This draft has not been compiled yet.** It was written where no LaTeX was available, and checked with
-`scripts/check.py` only. Expect a first round of small fixes.
+**Compiled on 2026-12-18 with the official style: no errors, 14 pages.** The main text ends in the left
+column of page 8 (limit: 8 pages), followed on the same page by the two statements and the start of the
+references; the appendix starts on page 11. The build used Tectonic (a XeTeX engine), not pdfLaTeX, so line
+and page breaks can differ slightly on Overleaf: check the page count there. The pages have not been looked
+at by eye yet (no PDF viewer where it was built). Warnings left: two from `hyperref` about the line break
+in the title and an empty anchor, both from the style's title block, and underfull boxes.
 
 ## Layout
 
@@ -60,7 +65,8 @@ Text to complete:
 
 ## Before submission
 
-- [ ] Compile with the official style, clear every error and warning, and check the eight-page limit.
+- [x] Compile with the official style, clear every error, and check the eight-page limit (2026-12-18, Tectonic).
+- [ ] Compile with pdfLaTeX on Overleaf, check the eight-page limit again, and look at every page.
 - [ ] Abstract: one paragraph of six sentences and about 230 words. The official example paper asks
       for roughly 4 to 6 sentences.
 - [ ] Figures: all text is 10 pt at printed size, no Type 3 fonts are embedded, no text sits on a grey
