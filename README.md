@@ -38,7 +38,8 @@ Results that are still missing:
 
 - Table 1, row "None, highest effort": three cells. Runs are queued for SWE-Bench-CL and
   SWE-ContextBench. Section 4.3 uses an earlier version of the method for this comparison until then.
-- Table 1, Graphiti on SWE-ContextBench: the run is in progress (A-MEM was filled in on December 18).
+- Table 1, Graphiti on SWE-ContextBench is filled in, with a footnote: its search failed on 5 of 107 tasks
+  (a lone underscore in the task text). Decide whether to fix the search call and rerun it.
 - ChainSWE with only the agent's changes carried over between bugs. Our runner also keeps the reference
   tests of graded bugs (Section 4.5 and Limitations). The headline is provisional until this rerun.
 - The last two columns of Table 2 were measured on the version without own evidence, which took task

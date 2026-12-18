@@ -51,7 +51,8 @@ and 7.7 points on the second to the fifth bug (\cref{app:ablations}).
 With fresh checkouts, the picture changes. \method gains 5.6 points \ci{2.8}{8.9} on SWE-Bench-CL and 11.2
 \ci{5.9}{16.8} on SWE-ContextBench, but so do good notes: CoReMem gains 4.5 and 9.0 points, and we cannot tell the two
 apart ($+1.1$ \ci{-1.6}{3.9} and $+2.2$ \ci{-2.5}{6.5}). On SWE-ContextBench even A-MEM, which gains nothing in the shared
-tree, gains 8.4 points \ci{3.1}{14.0}. This is our reading of the contrast. When the
+tree, gains 8.4 points \ci{3.1}{14.0}. Graphiti is the exception, with 3.1 points \ci{-0.3}{6.9}, and \method leads it by
+8.1 \ci{2.5}{14.0}. This is our reading of the contrast. When the
 past is only a source of knowledge, a good summary of it is enough. When the past is still in the code, the agent also has
 to know what it did.
 
@@ -64,7 +65,7 @@ The rest is the agent's. It reads the recalled text, about 1.7k tokens, again in
 thinks longer, 30.4k tokens per ChainSWE task against 12.1k. A task also takes longer, 281 seconds against 150
 (\cref{app:evaluation}). The other graph memories cost more. On the three seeds they share, \method
 uses 438k tokens per ChainSWE task against 485k for A-MEM and 488k for Graphiti, 10\% fewer. It uses 31\% and 21\% fewer on
-SWE-Bench-CL, and 25\% fewer than A-MEM on SWE-ContextBench.
+SWE-Bench-CL, and 25\% and 21\% fewer on SWE-ContextBench.
 
 Could the agent spend those tokens on its own thinking instead? We gave the agent without memory the model's highest
 reasoning effort, which is the simplest way to buy accuracy with tokens, and compared it with an earlier version of

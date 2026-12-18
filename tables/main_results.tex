@@ -22,7 +22,7 @@ None, highest effort  & \multicolumn{4}{c@{\hspace{13pt}}}{\pending} & \multicol
 \midrule
 CoReMem               & 24.8 & \diff{+0.7}   & 361k & \moretok{17} & 80.0 & \diff{+4.5^*} & 245k & \moretok{78}  & 53.0 & \diff{+9.0^*}  & 474k & \moretok{99} \\
 A-MEM$^{\dagger}$     & 24.4 & \diff{+0.6}   & 485k & \moretok{61} & 78.1 & \diff{+2.7}   & 336k & \moretok{144} & 52.3 & \diff{+8.4^*}  & 501k & \moretok{110} \\
-Graphiti$^{\dagger}$  & 22.6 & \diff{-1.2}   & 488k & \moretok{62} & 75.9 & \diff{+0.5}   & 294k & \moretok{113} & \multicolumn{4}{c@{}}{\pending} \\
+Graphiti$^{\dagger}$  & 22.6 & \diff{-1.2}   & 488k & \moretok{62} & 75.9 & \diff{+0.5}   & 294k & \moretok{113} & 47.0$^{\ddagger}$ & \diff{+3.1} & 473k & \moretok{98} \\
 \midrule
 \textbf{\method}      & \textbf{29.2} & \diff{+5.2^*} & 448k & \moretok{46} & \textbf{81.1} & \diff{+5.6^*} & 231k & \moretok{68} & \textbf{55.1} & \diff{+11.2^*} & 374k & \moretok{57} \\
 \bottomrule
@@ -31,6 +31,7 @@ Graphiti$^{\dagger}$  & 22.6 & \diff{-1.2}   & 488k & \moretok{62} & 75.9 & \dif
 \vskip 3pt
 {\footnotesize Agent: Qwen3.8-Flash-Next. Five seeds on ChainSWE, three elsewhere. Every change is paired by task and seed,
 so it can differ by 0.1 from the difference of the rounded figures. $^{\dagger}$On ChainSWE, three seeds, with changes
-against no memory on the same three (23.9\%, 301k), where \method reaches 29.4\% and 438k.\par}
+against no memory on the same three (23.9\%, 301k), where \method reaches 29.4\% and 438k. $^{\ddagger}$On 5 of the 107 tasks, Graphiti's search failed and the agent was shown no memory
+(\cref{app:evaluation}).\par}
 % Second agent model: add a \midrule, a \multicolumn{13}{@{}l}{\emph{<model>}} line and the same rows.
 \end{table*}

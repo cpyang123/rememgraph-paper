@@ -37,7 +37,10 @@ facts worth returning to, written with the authors' instruction, and reads its m
 characters, in the next task. We do not reproduce the training of the agent's model that the paper adds. \emph{A-MEM}: one note per step and one per task, created, linked, and
 updated with the authors' prompts. The agent reads the 10 notes closest to the task and the notes linked to them, up to
 30,000 characters. \emph{Graphiti} (version 0.32.1): the transcript enters the library in episodes of a few steps, and the
-agent reads the 10 facts and 10 entity summaries that its hybrid search returns.
+agent reads the 10 facts and 10 entity summaries that its hybrid search returns. For task statements that contain a lone
+underscore, that search fails with a query error in our setup, and the agent is shown no memory. This
+affects 5 of the 107 later tasks of SWE-ContextBench. If every run without memory counted as solved, Graphiti would reach
+48.6\% there instead of 47.0\%.
 
 \paragraph{Compute.} We serve the model with vLLM \citep{kwon2023vllm} on one node with four NVIDIA B200 GPUs and embed with
 Qwen3-Embedding-0.6B \citep{zhang2025qwen3embedding}. One seed of four methods on the 300 bugs of ChainSWE takes about 4.6
