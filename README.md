@@ -24,6 +24,7 @@ in the title and an empty anchor, both from the style's title block, and underfu
 
 ```
 main.tex                 ties everything together
+outline.tex              the outline, word for word; compiles on its own, not part of the paper
 preamble/macros.tex      names, colours, table cells, draft notes
 preamble/standin.tex     stand-in layout, used only while icml2027.sty is missing
 sections/                one file per section, appendix_*.tex for the appendix
@@ -83,6 +84,7 @@ Text to complete:
 - [ ] Read the reviews a critical reader would write and answer them in the text.
 - [ ] Every author reads every part, the notation above all.
 - [ ] Bibliography: capitalization of titles and venues, published versions of preprints.
+- [ ] Remove `outline.tex` from what is submitted.
 - [ ] `python3 scripts/check.py` reports no problems and no open items.
 
 ## Figures

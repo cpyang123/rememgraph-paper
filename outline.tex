@@ -1,0 +1,87 @@
+% The outline of the paper, word for word from Rememgraph_outline.md. It is not part of the paper: main.tex does not
+% include it. It compiles on its own (in Overleaf, open this file and recompile, or set it as the main document).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{xspace}
+\input{preamble/macros}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\section*{Overall Narrative}
+\textbf{And}: Currently, agents increasingly work through streams of related tasks in one repository, and memory systems carry distilled notes from one task to the next.\par
+\textbf{But}: Those notes keep conclusions and drop the agent's own working evidence: its reasoning steps, the tests it ran, the state it left the code in. Whatever is recalled goes into the prompt.\par
+\textbf{Therefore}: We propose \method{} that saves and retrieve general memories and thinking seperately, with an interpretable graph underneath to enhance interpretability and retrieval of relevant information.\par
+
+\section*{Abstract}
+\begin{itemize}
+  \item Use the overall narrative basically but with a touch more context and result.
+  \item One sentence each: setting, gap, method, headline result, cost.
+  \item Headline result (current): ChainSWE, +5.2 points over no memory across five seeds at 1.46x total tokens, ahead of the strongest note-based baseline (CoReMem).
+  \item State the cost next to the gain, in total tokens.
+\end{itemize}
+\section*{Introduction}
+\begin{itemize}
+  \item Dive a bit into the background and motivation of this line of work, and introduce the methodology
+  \item Setting: a stream of related tasks in one repository, where later tasks depend on what earlier ones found, changed or left unfinished.
+  \item Gap: note-based memory keeps conclusions only, and puts everything it recalls into the prompt.
+  \item Key idea: two channels. Notes go to the prompt; past reasoning steps and the agent's own evidence go to the think block.
+  \item Contributions (3 to 4 bullets): the method, the own-evidence graph, the evaluation under sealed containers with corrected grading, and what the ablations show.
+  \item Overview Graph:
+  \begin{itemize}
+    \item Should colorfully illustrate the diffnerent nodes and edges, and how end-to-end retrieval and injection pipeline looks like. Make sure that all the figures and graphics have a uniform style that is coherent to the entire paper.
+  \end{itemize}
+\end{itemize}
+\section*{Previous Work}
+\begin{itemize}
+  \item Agent memory: Mem0, MemOp, CoReMem, A-MEM, Graphiti (Zep), ACE, REM.
+  \item Reuse of reasoning and thought graphs: Graph of Thoughts, think-channel papers, PRAXIS, MemTrace, TokenEconomizer.
+  \item Benchmarks for task streams: ChainSWE, SWE-Bench-CL, ContextBench, MemoryArena.
+  \item Close each paragraph with one line on how \method{} differs (what is stored, where it is injected).
+\end{itemize}
+\section*{Methodology}
+\begin{itemize}
+  \item Reference the overview papragraph
+  \item Problem setup: task sequence, memory written after each task, read before the next; no grader feedback enters memory.
+  \item Graph schema: node types (note, reasoning step, result / attempt, work state, environment) and edge types (step order, uses / fixes / verifies, contribution).
+  \item Writing: what is saved after a task, including the agent's own test results and its own check of the outcome.
+  \item Retrieval: embedding seeds, graph traversal, fixed budget of steps and results.
+  \item Injection: notes in the prompt, reasoning steps in the think block; short example of each.
+\end{itemize}
+\section*{Results}
+\begin{itemize}
+  \item Setup: benchmarks, agent models, seeds, sealed containers, fresh-container grading, significance test.
+  \item Comparison table: baseline and other methods, columns grouped into the 3 benchmakrs, and the rows grouped into each base models tested.
+  \item Include a cost column: total tokens relative to no memory, thinking tokens second.
+  \item Ablations in the main text (short): no-edge (flat) control, old graph vs own-evidence graph, reasoning in prompt vs think block, turn budget.
+  \item Analysis: where the gain comes from (earlier unfinished tests get repaired), with one case study from the graph.
+  \item Refer to the appendix for the whole ablation study
+\end{itemize}
+\section*{Limitations and Discussions}
+\begin{itemize}
+  \item Clear gain over note-based memory on ChainSWE only; level with CoReMem on SWE-Bench-CL and ContextBench.
+  \item Edges: the no-edge control matches the graph, so the graph's measured value is interpretability, not retrieval accuracy.
+  \item Cost: 1.5x to 1.7x total tokens over no memory.
+  \item Other agent models: gain not yet shown beyond the main model (reply-format faults, DeepSeek shows none).
+  \item Seed variance on these benchmarks, and how many seeds a claim needs.
+\end{itemize}
+\section*{Conclusion}
+\begin{itemize}
+  \item Restate the finding in one or two sentences: the agent's own working evidence, not more notes, is what helps later tasks.
+  \item Practical takeaway for memory design, then future work (edges that earn their cost, more models, longer streams).
+\end{itemize}
+
+\section*{Appendix}
+\begin{itemize}
+  \item Full ablation tables (typed edges, contribution edges, attempt nodes, recall during the task, oracle retrieval).
+  \item Per-seed results and token breakdown (prompt, generated, memory side).
+  \item Graph schema details, prompts and injection formats.
+  \item Evaluation fixes: network seal, fresh-container grading, ChainSWE grading fault.
+  \item Hyperparameters, compute, and reproduction steps.
+\end{itemize}
+
+\end{document}
