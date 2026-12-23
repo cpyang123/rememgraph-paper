@@ -53,7 +53,8 @@ although part of this effect does not depend on what the steps say (\cref{sec:ab
 \item \textbf{A controlled comparison.} With one agent, containers without network access, and up to five seeds, \method
 solves 29.2\% of later ChainSWE bugs against 24.0\% without memory, in a setup that keeps the tests of earlier bugs in the
 repository. Note-based and graph-based memories show no measurable gain there. Where every task starts from a clean
-checkout, \method and the best of them cannot be told apart (\cref{sec:main}).
+checkout, \method and the best of them cannot be told apart, and with a second agent model, \method brings no measurable gain
+(\cref{sec:main}).
 \item \textbf{Where the gain sits.} The gain concentrates on bugs that are graded again on the tests of earlier bugs, where
 unfinished work counts a second time (\cref{sec:where}). The edges of the graph, in contrast, add nothing that we can
 measure (\cref{sec:ablation}).

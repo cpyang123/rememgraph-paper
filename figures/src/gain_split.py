@@ -16,46 +16,40 @@ for f in (HERE / "fonts").glob("*.ttf"):
     fm.fontManager.addfont(str(f))
 plt.rcParams.update({"font.family": "Nimbus Sans", "font.size": 10, "pdf.fonttype": 42, "axes.linewidth": 0.6})
 
-INK, SOFT, GRID, OURS, REST = "#191919", "#555555", "#c8c8c8", "#257de0", "#777777"
+INK, SOFT, HAIR, OURS, BAND, REST = "#1c2126", "#56606b", "#d9dee3", "#2563c9", "#eaf1fb", "#7b8590"
 ROWS = ["ReMemGraph", "CoReMem", "A-MEM", "Graphiti"]
+LEFT, RIGHT, XLIM = 0.292, 0.872, (-7.2, 15.2)
 d = json.loads((HERE / "gain_split.json").read_text())
 
-fig, ax = plt.subplots(figsize=(3.25, 2.72))
-fig.subplots_adjust(left=0.295, right=0.985, top=0.985, bottom=0.165)
-y, ticks, names = 0.0, [], []
-for group, title in (("linked", f"Graded again on an earlier bug's tests ({d['linked']['n']} bugs)"),
-                     ("other", f"Other later bugs ({d['other']['n']} bugs)")):
-    ax.text(-0.425, y, title, transform=ax.get_yaxis_transform(), ha="left", va="center", color=INK,
-            fontweight="bold", fontsize=10, zorder=6, bbox={"fc": "white", "ec": "none", "pad": 1.2})
-    y -= 1
-    for r in ROWS:
+fig, axes = plt.subplots(2, 1, figsize=(3.25, 2.72), sharex=True)
+fig.subplots_adjust(left=LEFT, right=RIGHT, top=0.918, bottom=0.155, hspace=0.36)
+for ax, group, title in zip(axes, ("linked", "other"), ("Graded again on an earlier bug’s tests", "Other later bugs")):
+    fig.text(0.0, ax.get_position().y1 + 0.022, title, fontweight="bold", color=INK, va="bottom")
+    fig.text(1.0, ax.get_position().y1 + 0.022, f"{d[group]['n']} bugs", color=SOFT, va="bottom", ha="right")
+    # the band behind our row runs from the name to the value
+    x0, x1 = (0 - LEFT) / (RIGHT - LEFT), (1 - LEFT) / (RIGHT - LEFT)
+    ax.add_patch(plt.Rectangle((x0, -0.46), x1 - x0, 0.92, transform=ax.get_yaxis_transform(), color=BAND, lw=0,
+                               clip_on=False, zorder=0))
+    for x in (-5, 5, 10, 15):
+        ax.axvline(x, color=HAIR, lw=0.6, zorder=1)
+    ax.axvline(0, color=INK, lw=0.9, zorder=2)
+    for i, r in enumerate(ROWS):
         m, lo, hi = d[group][r]
-        c = OURS if r == "ReMemGraph" else REST
-        ax.plot([lo, hi], [y, y], color=c, lw=2, solid_capstyle="round", zorder=3)
-        ax.plot([m], [y], "o", ms=7, color=c, mec="white", mew=1.2, zorder=4)
-        ax.text(19.6, y, f"{m:+.1f}".replace("-", "\u2212"), ha="right", va="center", color=INK,
-                fontweight="bold" if r == "ReMemGraph" else "normal")
-        ticks.append(y)
-        names.append(r)
-        y -= 1
-    y -= 0.35
-ax.axvline(0, color=INK, lw=0.8, zorder=2)
-ax.set_yticks(ticks, names)
-for t in ax.get_yticklabels():
-    t.set_color(INK)
-    if t.get_text() == "ReMemGraph":
-        t.set_fontweight("bold")
-ax.set_xlim(-7.5, 20)
-ax.set_xticks([-5, 0, 5, 10, 15], ["\u22125", "0", "+5", "+10", "+15"])
-ax.set_ylim(y + 0.75, 0.6)
-ax.set_xlabel("Gain over no memory (points)", color=INK, x=0.45, labelpad=3)
-ax.tick_params(axis="y", length=0, pad=4)
-ax.tick_params(axis="x", length=2.5, color=SOFT, labelcolor=INK)
-ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
-ax.set_axisbelow(True)
-for s in ("top", "right", "left"):
-    ax.spines[s].set_visible(False)
-ax.spines["bottom"].set_color(SOFT)
+        ours = r == "ReMemGraph"
+        c, weight = (OURS, "bold") if ours else (REST, "normal")
+        ax.plot([lo, hi], [i, i], color=c, lw=2, solid_capstyle="round", zorder=3)
+        ax.plot([m], [i], "o", ms=7, color=c, mec=BAND if ours else "white", mew=1, zorder=4)
+        ax.text(x0 + 0.018, i, r, transform=ax.get_yaxis_transform(), va="center_baseline", color=INK, fontweight=weight)
+        ax.text(x1 - 0.018, i, f"{m:+.1f}".replace("-", "\u2212"), transform=ax.get_yaxis_transform(), ha="right",
+                va="center_baseline", color=INK, fontweight=weight)
+    ax.set_ylim(3.5, -0.5)
+    ax.set_xlim(*XLIM)
+    ax.set_yticks([])
+    ax.tick_params(axis="x", length=0, labelcolor=INK, pad=3)
+    for s in ("top", "right", "left", "bottom"):
+        ax.spines[s].set_visible(False)
+axes[1].set_xticks([-5, 0, 5, 10, 15], ["\u22125", "0", "+5", "+10", "+15"])
+fig.text((LEFT + RIGHT) / 2, 0.012, "Gain over no memory (points)", color=INK, ha="center", va="bottom")
 fig.savefig(HERE.parent / "gain_split.pdf")
 if len(sys.argv) > 1:                              # a .png to look at
     fig.savefig(sys.argv[1], dpi=300)

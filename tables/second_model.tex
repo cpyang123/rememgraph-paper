@@ -1,0 +1,19 @@
+\begin{table}[h]
+\caption{A second agent model, DeepSeek V4 Flash: later tasks solved (\%) and total tokens per task over three seeds.
+Changes are against no memory with the same model, and no change in tasks solved can be told from zero.}
+\label{tab:second}
+\centering
+\small
+\begin{tabular}{@{}lr@{\hspace{3pt}}lr@{\hspace{3pt}}l@{\hspace{16pt}}r@{\hspace{3pt}}lr@{\hspace{3pt}}l@{}}
+\toprule
+& \multicolumn{4}{c@{\hspace{16pt}}}{\textbf{ChainSWE}} & \multicolumn{4}{c@{}}{\textbf{SWE-Bench-CL}} \\
+\cmidrule(r{16pt}){2-5} \cmidrule{6-9}
+Memory & \multicolumn{2}{c}{Solved (\%)} & \multicolumn{2}{c@{\hspace{16pt}}}{Tokens}
+       & \multicolumn{2}{c}{Solved (\%)} & \multicolumn{2}{c@{}}{Tokens} \\
+\midrule
+None    & 17.5 &             & 461k &                & 75.9 &             & 197k & \\
+CoReMem & 17.8 & \diff{+0.3} & 386k & \fewertok{16}  & 75.4 & \diff{-0.5} & 233k & \moretok{18} \\
+\method & 18.1 & \diff{+0.6} & 436k & \fewertok{5}   & 74.3 & \diff{-1.6} & 235k & \moretok{20} \\
+\bottomrule
+\end{tabular}
+\end{table}

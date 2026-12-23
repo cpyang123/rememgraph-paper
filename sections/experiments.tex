@@ -20,14 +20,17 @@ stream has nothing to recall, so we score the later ones: 240, 213, and 107 task
 
 \textbf{Agent.} Every method runs inside the same agent, a minimal loop in the style of mini-SWE-agent
 \citep{yang2024sweagent} that issues one shell command per turn. The model is Qwen3.8-Flash-Next \citep{qwen2026design}
-with thinking on, at medium reasoning effort. The limit is 100 turns on ChainSWE, as its authors set it, and 50
+with thinking on, at medium reasoning effort. On two benchmarks we repeat the comparison with DeepSeek V4 Flash
+\citep{deepseek2026v4}. The limit is 100 turns on ChainSWE, as its authors set it, and 50
 elsewhere. Commands run in containers without network access, and commits later than the task are removed. Both measures
 turned out to be necessary (\cref{app:evaluation}).
 
-\textbf{Baselines.} We compare with the same agent without memory and with three memories: CoReMem \citep{li2026coremem},
-the closest note-based method, without its additional training of the agent's model; A-MEM \citep{xu2025amem}, a graph of
-linked notes; and Graphiti, the open-source engine of Zep \citep{rasmussen2025zep}, a temporal knowledge graph. All of them
-use the agent's model for their own calls. Like \method, none is told whether a task was solved.
+\textbf{Baselines.} We compare with the same agent without memory and with five memories: CoReMem \citep{li2026coremem}, the
+closest note-based method, without its additional training of the agent's model; MemOp \citep{guo2026memop}, a task guide
+that is rewritten after every task; Mem0 \citep{chhikara2025mem0}, a store of extracted facts; A-MEM \citep{xu2025amem}, a
+graph of linked notes; and Graphiti, the open-source engine of Zep \citep{rasmussen2025zep}, a temporal knowledge graph. All
+of them use the agent's model for their own calls. Like \method, none is told whether a task was solved, with the exception
+of Mem0. The runs of MemOp and Mem0 are older (\cref{app:evaluation}), and those on ChainSWE are still missing.
 
 \textbf{Metrics.} We report the share of later tasks solved under the reference tests and the total tokens per task. The
 total counts everything the agent reads and writes over all turns, plus everything the memory reads and writes. Every run
@@ -38,8 +41,8 @@ intervals over tasks.
 \label{sec:main}
 
 \Cref{tab:main} gives the main comparison. On ChainSWE, \method solves 29.2\% of the later bugs, against 24.0\% without
-memory: a gain of 5.2 points \ci{2.8}{7.8}, or about a fifth more bugs. No other memory has a measurable effect there.
-CoReMem changes the result by $+0.7$ points \ci{-1.0}{2.5}, A-MEM by $+0.6$ \ci{-1.7}{2.8}, and Graphiti by $-1.2$
+memory: a gain of 5.2 points \ci{2.8}{7.8}, or about a fifth more bugs. None of the three other memories that we have run
+there has a measurable effect. CoReMem changes the result by $+0.7$ points \ci{-1.0}{2.5}, A-MEM by $+0.6$ \ci{-1.7}{2.8}, and Graphiti by $-1.2$
 \ci{-3.3}{1.0}. Compared directly, \method leads CoReMem by 4.5 points \ci{2.3}{6.8}, A-MEM by 5.0 \ci{2.6}{7.6}, and
 Graphiti by 6.8 \ci{4.0}{9.7}.
 
@@ -51,10 +54,17 @@ and 7.7 points on the second to the fifth bug (\cref{app:ablations}).
 With fresh checkouts, the picture changes. \method gains 5.6 points \ci{2.8}{8.9} on SWE-Bench-CL and 11.2
 \ci{5.9}{16.8} on SWE-ContextBench, but so do good notes: CoReMem gains 4.5 and 9.0 points, and we cannot tell the two
 apart ($+1.1$ \ci{-1.6}{3.9} and $+2.2$ \ci{-2.5}{6.5}). On SWE-ContextBench even A-MEM, which gains nothing in the shared
-tree, gains 8.4 points \ci{3.1}{14.0}. Graphiti is the exception, with 3.1 points \ci{-0.3}{6.9}, and \method leads it by
-8.1 \ci{2.5}{14.0}. This is our reading of the contrast. When the
+tree, gains 8.4 points \ci{3.1}{14.0}. Graphiti gains 3.1 points \ci{-0.3}{6.9}, and \method leads it by 8.1
+\ci{2.5}{14.0}. MemOp and Mem0 show no measurable gain on either benchmark. Mem0 comes closest, with 4.0 points
+\ci{-0.6}{8.7} on SWE-ContextBench. This is our reading of the contrast. When the
 past is only a source of knowledge, a good summary of it is enough. When the past is still in the code, the agent also has
 to know what it did.
+
+\textbf{The gain does not carry over to a second agent model.} With DeepSeek V4 Flash, \method changes the share solved by
+$+0.6$ points \ci{-1.7}{2.6} on ChainSWE and by $-1.6$ \ci{-3.6}{0.6} on SWE-Bench-CL. CoReMem does not help it either
+($+0.3$ and $-0.5$ points; \cref{app:second}). One difference stands out. Given its earlier work, Qwen3.8-Flash-Next thinks
+far longer, 30.4k tokens per ChainSWE task against 12.1k, while DeepSeek V4 Flash hardly changes, with 6.2k against 5.6k.
+The same evidence reaches both models, but only one turns it into more work, and we do not yet know why.
 
 \subsection{What It Costs, and Why Not Just Think More}
 \label{sec:cost}
@@ -68,12 +78,13 @@ uses 438k tokens per ChainSWE task against 485k for A-MEM and 488k for Graphiti,
 SWE-Bench-CL, and 25\% and 21\% fewer on SWE-ContextBench.
 
 Could the agent spend those tokens on its own thinking instead? We gave the agent without memory the model's highest
-reasoning effort, which is the simplest way to buy accuracy with tokens, and compared it with an earlier version of
-\method at medium effort. That version lacks the agent's own evidence, and it was told which tasks had been solved
-(\cref{app:ablations}). On SWE-Bench-CL we cannot tell the two apart in accuracy, at 80.4\% with memory and 79.5\% with
-more thinking ($+0.8$ \ci{-1.7}{3.5}), but memory needs 194k tokens per task and thinking 362k (\fewertok{46}). On SWE-ContextBench, memory also solves more, 54.2\% against 49.3\% ($+4.9$ \ci{0.9}{8.8}), with 319k
-tokens against 532k (\fewertok{40}). In these runs, remembering is the cheaper way to the same accuracy.
-\todo{Replace this comparison with the highest-effort row of \cref{tab:main} once those runs are in.}
+reasoning effort, which is the simplest way to buy accuracy with tokens (second row of \cref{tab:main}). This more
+than doubles the tokens and adds 3.0 points \ci{-0.5}{6.6} on SWE-Bench-CL and 2.2 \ci{-3.1}{7.8} on SWE-ContextBench,
+both within noise. \method, at medium effort, matches it for about a third fewer tokens. On SWE-Bench-CL it solves 81.1\% against 79.7\% ($+1.4$ \ci{-1.4}{4.2}) with 231k tokens per task
+against 363k (\fewertok{36}), and on SWE-ContextBench 55.1\% against 50.2\% ($+5.0$ \ci{-0.3}{10.0}) with 374k against
+543k (\fewertok{31}). We cannot tell the two apart in accuracy. In these
+runs, remembering is the cheaper way to it. \todo{Fill the ChainSWE cells, and replace the older rows once runs with
+repaired replies are in.}
 
 \subsection{What Matters: The Evidence and Its Place, Not the Edges}
 \label{sec:ablation}

@@ -21,7 +21,11 @@ fixes of all chains in sequence exposed the fault: 199 of 300 passed. After the 
 \end{itemize}
 
 \paragraph{Replies without a valid command.} If a reply holds exactly one command in a malformed block, we run it. If it
-holds none, we sample again within the same turn, and the tokens count. This applies to every method alike.
+holds none, we sample again within the same turn, and the tokens count. This applies to every method alike, except in
+the rows of \cref{tab:main} that are marked as older: the highest effort, MemOp, and Mem0. In those runs such a reply costs
+a turn. We compare them with an agent without memory that was run the same way. At medium effort, the repair changed that
+agent by $-1.3$ points \ci{-4.1}{1.4} on SWE-Bench-CL and $-4.0$ \ci{-7.8}{-0.3} on SWE-ContextBench, so we have no sign that
+the older handling holds these rows back.
 
 \paragraph{Statistics.} For each task we average over seeds, take the difference between two methods, and resample the
 tasks 2,000 times to obtain a 95\% interval. The bugs of one chain are not independent, so we also resampled whole chains
@@ -31,10 +35,17 @@ CoReMem, \ci{2.2}{7.9} against A-MEM, and \ci{3.2}{10.7} against Graphiti. \Cref
 \paragraph{Tokens.} We count the full prompt in every turn. A provider that caches prompts would charge less for the part
 that repeats. The tokens of the embedding model are not counted.
 
-\paragraph{Baselines.} All memories run on the agent's model with thinking off for their own calls, and on the same
-embedding model. \emph{CoReMem}: the agent ends each task with a note of at most 10 lines on the files, checks, and
+\paragraph{Baselines.} All memories run on the agent's model and on the same embedding model. Thinking is off for their own
+calls, except for Mem0. \emph{CoReMem}: the agent ends each task with a note of at most 10 lines on the files, checks, and
 facts worth returning to, written with the authors' instruction, and reads its most recent notes, up to 30,000
-characters, in the next task. We do not reproduce the training of the agent's model that the paper adds. \emph{A-MEM}: one note per step and one per task, created, linked, and
+characters, in the next task. We do not reproduce the training of the agent's model that the paper adds. \emph{MemOp}:
+after every task, the model rewrites one guide per stream with the authors' prompt, from the previous guide and up to 18,000
+characters of the transcript, and the agent reads the whole guide, at most 4,000 characters. The authors keep a rewrite only
+if it helps when the same task is run again, and they use other models as the writer. We reproduce neither. \emph{Mem0}
+(version 2.2.1): the library extracts facts from the last 7,000 tokens of the transcript, followed by a line that says
+whether the task was solved, and the agent reads the 5 facts closest to the new task. This line comes from the grader, an
+advantage that no other memory in \cref{tab:main} has. We also have ChainSWE runs of both, but they predate the correction of
+the handover between bugs, so we do not report them. \emph{A-MEM}: one note per step and one per task, created, linked, and
 updated with the authors' prompts. The agent reads the 10 notes closest to the task and the notes linked to them, up to
 30,000 characters. \emph{Graphiti} (version 0.32.1): the transcript enters the library in episodes of a few steps, and the
 agent reads the 10 facts and 10 entity summaries that its hybrid search returns. For task statements that contain a lone

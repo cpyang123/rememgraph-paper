@@ -18,9 +18,11 @@ Memory & \multicolumn{2}{c}{Solved (\%)} & \multicolumn{2}{c@{\hspace{13pt}}}{To
        & \multicolumn{2}{c}{Solved (\%)} & \multicolumn{2}{c@{}}{Tokens} \\
 \midrule
 None                  & 24.0 &               & 308k &              & 75.4 &               & 138k &               & 43.9 &                & 238k & \\
-None, highest effort  & \multicolumn{4}{c@{\hspace{13pt}}}{\pending} & \multicolumn{4}{c@{\hspace{13pt}}}{\pending} & \multicolumn{4}{c@{}}{\pending} \\
+None, highest effort$^{\S}$ & \multicolumn{4}{c@{\hspace{13pt}}}{\pending} & 79.7 & \diff{+3.0} & 363k & \moretok{170} & 50.2 & \diff{+2.2} & 543k & \moretok{116} \\
 \midrule
 CoReMem               & 24.8 & \diff{+0.7}   & 361k & \moretok{17} & 80.0 & \diff{+4.5^*} & 245k & \moretok{78}  & 53.0 & \diff{+9.0^*}  & 474k & \moretok{99} \\
+MemOp$^{\S}$         & \multicolumn{4}{c@{\hspace{13pt}}}{\pending} & 76.8 & \diff{+0.2} & 143k & \moretok{7} & 46.4 & \diff{-1.6} & 250k & \fewertok{1} \\
+Mem0$^{\S}$          & \multicolumn{4}{c@{\hspace{13pt}}}{\pending} & 77.2 & \diff{+0.5} & 167k & \moretok{25} & 52.0 & \diff{+4.0} & 298k & \moretok{18} \\
 A-MEM$^{\dagger}$     & 24.4 & \diff{+0.6}   & 485k & \moretok{61} & 78.1 & \diff{+2.7}   & 336k & \moretok{144} & 52.3 & \diff{+8.4^*}  & 501k & \moretok{110} \\
 Graphiti$^{\dagger}$  & 22.6 & \diff{-1.2}   & 488k & \moretok{62} & 75.9 & \diff{+0.5}   & 294k & \moretok{113} & 47.0$^{\ddagger}$ & \diff{+3.1} & 473k & \moretok{98} \\
 \midrule
@@ -29,9 +31,12 @@ Graphiti$^{\dagger}$  & 22.6 & \diff{-1.2}   & 488k & \moretok{62} & 75.9 & \dif
 \end{tabular}
 
 \vskip 3pt
-{\footnotesize Agent: Qwen3.8-Flash-Next. Five seeds on ChainSWE, three elsewhere. Every change is paired by task and seed,
-so it can differ by 0.1 from the difference of the rounded figures. $^{\dagger}$On ChainSWE, three seeds, with changes
+\begin{minipage}{0.97\textwidth}\footnotesize Agent: Qwen3.8-Flash-Next. Five seeds on ChainSWE, three elsewhere. Every change is paired by task and seed,
+so it can differ by 0.1 from the difference of the rounded figures. $^{\S}$Older runs, before the repair of
+malformed replies that all other rows include (\cref{app:evaluation}). Their changes are against no memory run the same way,
+which solves 76.7\% with 134k tokens on SWE-Bench-CL and 48.0\% with 252k on SWE-ContextBench, and not against the first
+row. Mem0 was also told whether each task was solved. $^{\dagger}$On ChainSWE, three seeds, with changes
 against no memory on the same three (23.9\%, 301k), where \method reaches 29.4\% and 438k. $^{\ddagger}$On 5 of the 107 tasks, Graphiti's search failed and the agent was shown no memory
-(\cref{app:evaluation}).\par}
-% Second agent model: add a \midrule, a \multicolumn{13}{@{}l}{\emph{<model>}} line and the same rows.
+(\cref{app:evaluation}).\end{minipage}
+% Second agent model: tables/second_model.tex (appendix).
 \end{table*}

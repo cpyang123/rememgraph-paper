@@ -1,10 +1,12 @@
-/* one style for every drawn figure; sizes are printed sizes (pt) */
+/* one style for every drawn figure; sizes are printed sizes (pt). The colours are the same as in preamble/macros.tex;
+   the three hues pass a contrast (3:1 on white) and a colour-blindness check in every pair. */
 @font-face{font-family:NS;src:url(fonts/NimbusSans-Regular.ttf)}
 @font-face{font-family:NS;font-weight:bold;src:url(fonts/NimbusSans-Bold.ttf)}
 @font-face{font-family:NS;font-style:italic;src:url(fonts/NimbusSans-Italic.ttf)}
 @font-face{font-family:NM;src:url(fonts/NimbusMonoPS-Regular.ttf)}
-:root{--ink:#191919;--soft:#555;--line:#6e6e6e;--pale:#fff;
-  --step:#257de0;--step-bg:#e6f0fc;--state:#f47230;--state-bg:#fdebe1;--env:#00b894;--env-bg:#dff6f0}
+:root{--ink:#1c2126;--soft:#56606b;--line:#8a949f;--hair:#c9d0d7;
+  --step:#2563c9;--step-bg:#eaf1fb;--state:#e0632a;--state-bg:#fdf0e9;--env:#0e9f7e;--env-bg:#e6f6f1}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff;color:var(--ink);font:10pt/12pt NS,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 b{font-weight:bold} i{font-style:italic}
+.soft{color:var(--soft)}

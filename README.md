@@ -41,19 +41,27 @@ Draft notes are written `\todo{...}` and unfinished table cells `\pending`. Both
 
 Results that are still missing:
 
-- Table 1, row "None, highest effort": three cells. Runs are queued for SWE-Bench-CL and
-  SWE-ContextBench. Section 4.3 uses an earlier version of the method for this comparison until then.
+- Table 1, rows marked as older ("None, highest effort", MemOp, Mem0): the cells for SWE-Bench-CL and
+  SWE-ContextBench come from runs that predate the repair of malformed replies (runs `*_sealed_s17` to `s19`).
+  Their changes are paired with no memory run the same way, not with the first row.
+  - Highest effort: matching runs are queued (jobs 2222237 and 2222238); the ChainSWE cell comes with the
+    rerun below (job 2320378). Then update Section 4.3 as well.
+  - MemOp and Mem0: nothing is queued. Their ChainSWE cells need new runs, because the stored ones predate the
+    correction of the handover. A new Mem0 run should not be told the grader's verdict.
 - Table 1, Graphiti on SWE-ContextBench is filled in, with a footnote: its search failed on 5 of 107 tasks
   (a lone underscore in the task text). The search call is fixed since 2026-12-18 and the three runs are
   queued again (job 2255977). When they finish, replace the cell and drop the footnote and the sentences
   on the fault in Appendix A.
 - ChainSWE with only the agent's changes carried over between bugs. Our runner also keeps the reference
   tests of graded bugs (Section 4.5 and Limitations). The headline is provisional until this rerun. The
-  runner switch for it exists since 2026-12-18 (`benchmark.reference_tests=drop`); the runs are not
-  submitted yet.
+  rerun is queued since 2026-12-22 (job 2320378: no memory, highest effort, CoReMem, and our method, seeds
+  17 to 19). It leaves out MemOp, Mem0, A-MEM, and Graphiti, so these rows would still come from the old
+  runner or stay empty.
 - The last two columns of Table 2 were measured on the version without own evidence, which took task
   outcomes from the grader. Repeat them on the full method, or keep the disclosure in Appendix C.1.
-- A second agent model with the full method, and chains that played no part in the design.
+- DeepSeek V4 Flash on SWE-ContextBench (job 2201946). ChainSWE and SWE-Bench-CL are in (Appendix C.2):
+  no measurable gain, and the abstract, Section 4.2, and the limitations say so.
+- Chains that played no part in the design. Nothing is queued.
 
 Text to complete:
 
@@ -61,7 +69,6 @@ Text to complete:
   like the impact statement, and both sit before the references, outside the page limit. The official
   example paper titles it "AI Use Statement"; the author instructions call it AI disclosure statement.
 - Link to the anonymized code (Appendix A).
-- `wu2025thinking` is cited as a preprint. It has a NeurIPS 2025 listing that may be a workshop version.
 
 ## Before submission
 

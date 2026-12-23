@@ -21,8 +21,7 @@ and seeds as \cref{tab:main}. The differences are $-4.3$ points \ci{-6.4}{-2.4} 
 SWE-Bench-CL, and $-1.2$ \ci{-6.5}{4.7} on SWE-ContextBench.
 
 We ran the remaining ablations on this version, before the work state existed. At that time it took the outcome of a task
-from the grader and not from the agent's own check, on both sides of every comparison below. The comparison with the highest
-reasoning effort in \cref{sec:cost} also uses this version, so its memory was told which tasks had been solved.
+from the grader and not from the agent's own check, on both sides of every comparison below.
 \todo{Repeat the last two columns of \cref{tab:ablation} on the full method.}
 
 \paragraph{Steps in the prompt.} The same steps are added to the prompt, and the thinking starts empty: $-5.6$ points
@@ -62,9 +61,25 @@ solves 23.9\% on the same seeds ($+0.7$ \ci{-1.1}{2.5}). By position in the chai
 share solved by $+0.7$ points \ci{-2.7}{4.3} on the first bug, where it has nothing to recall, and by $+3.3$ \ci{-0.3}{7.3},
 $+6.7$ \ci{1.0}{12.3}, $+3.3$ \ci{-1.3}{8.3}, and $+7.7$ \ci{2.7}{13.0} on the second to the fifth.
 
-\paragraph{More thinking.} The comparison in \cref{sec:cost} covers five seeds in containers without network access. The
-agent without memory runs at the model's highest reasoning effort, and the earlier version of \method at medium effort.
+\paragraph{More thinking.} The comparison in \cref{sec:cost} covers three seeds. Over five seeds, we also have it for the
+version without own evidence, whose memory was told which tasks had been solved. At medium effort, that version solves 80.4\%
+on SWE-Bench-CL against 79.5\% for the highest effort without memory ($+0.8$ \ci{-1.7}{3.5}), with 194k tokens per task
+against 362k. On SWE-ContextBench, it solves 54.2\% against 49.3\% ($+4.9$ \ci{0.9}{8.8}), with 319k against 532k.
 
-\paragraph{A second agent model.} With Qwen3.8-27B as the agent, over two seeds, the version without own evidence gained 6.1
-points \ci{1.4}{10.7} on SWE-ContextBench and 2.1 \ci{-1.4}{5.6} on SWE-Bench-CL over no memory.
-\todo{Add the full method on a second agent model.}
+\subsection{Other Agent Models}
+\label{app:second}
+
+\input{tables/second_model}
+
+\paragraph{DeepSeek V4 Flash.} \Cref{tab:second} repeats the main comparison with DeepSeek V4 Flash \citep{deepseek2026v4},
+release 0731, on seeds 17 to 19. The memories and their settings are the same. The agent is adapted to the model. It issues
+its commands as tool calls and keeps its thinking from earlier turns in the context, as the model's chat format provides
+for. It runs at low reasoning effort, with at most 16,384 tokens per reply. \method changes the share solved by $+0.6$ points
+\ci{-1.7}{2.6} on ChainSWE and $-1.6$ \ci{-3.6}{0.6} on SWE-Bench-CL, and CoReMem by $+0.3$ \ci{-2.1}{2.6} and $-0.5$
+\ci{-3.1}{2.3}. By seed, \method is at $-2.9$, $+4.2$, and $+0.4$ points on ChainSWE and at $-1.4$, $-3.8$, and $+0.5$ on
+SWE-Bench-CL. The recalled steps and work states reach the model in every later task. But it does not work more because of
+them: with \method it takes 24.1 turns per ChainSWE task against 26.8 without memory, where Qwen3.8-Flash-Next takes 29.6
+against 27.5 on the same seeds. \todo{Add SWE-ContextBench for DeepSeek V4 Flash.}
+
+\paragraph{Qwen3.8-27B.} Over two seeds, the version without own evidence gained 6.1 points \ci{1.4}{10.7} on SWE-ContextBench
+and 2.1 \ci{-1.4}{5.6} on SWE-Bench-CL over no memory.

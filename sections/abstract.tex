@@ -8,7 +8,7 @@ the state of earlier work in the prompt and past reasoning steps in the model's 
 fixed in the code left by the previous fix and, in our setup, the tests of earlier bugs stay in the repository, \method
 raises the share of later bugs solved from 24.0\% to 29.2\% over five seeds (+5.2 points, 95\% interval 2.8 to 7.8) at
 46\% more tokens, while a strong note-based memory and two published graph memories show no measurable gain. The gain
-concentrates on bugs that are graded again on the tests of earlier bugs, and where every task starts from a clean
-checkout, \method cannot be told apart from the note-based memory. This points to a simple rule for agent memory:
+concentrates on bugs that are graded again on the tests of earlier bugs; where every task starts from a clean checkout,
+\method cannot be told apart from the note-based memory, and with a second agent model we measure no gain. This points to a simple rule for agent memory:
 remember the work, not just the lesson.
 \end{abstract}
